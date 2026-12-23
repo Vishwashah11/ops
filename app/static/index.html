@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind operations agent</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --blue: #12406b; --hold: #f5b800; --go: #1b7348; --stop: #b0281f;
+    --ink: #17242f; --quiet: #54636f; --line: #c5d0d8; --yard: #e6ecf0; --sheet: #fff;
+    --sign: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sheet); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: var(--sign); font-weight: 600; line-height: 1.15; margin: 0; }
+  h2 { font-size: 1.5rem; } h3 { font-size: 1.125rem; } p { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--hold); outline-offset: 2px; }
+  header { background: var(--blue); color: #fff; padding: 2rem clamp(1rem, 4vw, 3.5rem); }
+  header h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); max-width: 24ch; }
+  header p { margin-top: .6rem; max-width: 66ch; color: #dbe7f1; }
+  main { display: grid; grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr); }
+  .desk { background: var(--yard); padding: 2rem clamp(1rem, 2.5vw, 2rem) 2rem clamp(1rem, 4vw, 3.5rem); display: grid; gap: 1.75rem; align-content: start; }
+  .journey { padding: 2rem clamp(1rem, 4vw, 3.5rem) 3rem; min-height: 34rem; }
+  .quiet { color: var(--quiet); font-size: .925rem; }
+  label { font-weight: 600; display: block; }
+  input[type=text], select, textarea { width: 100%; border: 1px solid #7d8d99; border-radius: 4px; background: #fff; padding: .55rem .65rem; margin-top: .3rem; font-weight: 400; }
+  textarea { min-height: 6rem; resize: vertical; }
+  .btn { border: 1px solid var(--blue); border-radius: 4px; background: #fff; color: var(--blue); padding: .5rem .9rem; cursor: pointer; font-weight: 600; }
+  .btn.main { background: var(--blue); color: #fff; }
+  .btn.go { background: var(--go); border-color: var(--go); color: #fff; }
+  .btn.stop { border-color: var(--stop); color: var(--stop); }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+  .try { display: grid; margin-top: .4rem; }
+  .try button { text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: .55rem 0; color: var(--blue); cursor: pointer; }
+  .try button:hover { text-decoration: underline; }
+  details pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; padding: .75rem; max-height: 16rem; overflow: auto; font: inherit; font-size: .9rem; margin: .5rem 0 0; }
+  summary { cursor: pointer; color: var(--blue); }
+  .error { color: var(--stop); font-weight: 600; }
+
+  .route { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 46rem; }
+  .route li { position: relative; padding: 0 0 1.75rem 2.5rem; }
+  .route li::before { content: ""; position: absolute; left: .7rem; top: .4rem; bottom: -.4rem; width: 4px; background: var(--blue); }
+  .route li:last-child::before { display: none; }
+  .route li::after { content: ""; position: absolute; left: .25rem; top: .2rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; border: 4px solid var(--blue); }
+  .route li.end::after { background: var(--blue); }
+  .route li.held::after { border-color: var(--hold); background: var(--hold); }
+  .route li.bad::after { border-color: var(--stop); }
+  .route li > * + * { margin-top: .4rem; }
+  .passage { border-left: 4px solid var(--line); padding-left: .8rem; margin-top: .7rem !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .answer { font-size: 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .barrier { border: 1px solid #8a6a00; border-top: 0; padding: 1.6rem 1rem 1rem; position: relative; margin-top: .8rem !important; display: grid; gap: .8rem; }
+  .barrier::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px; background: repeating-linear-gradient(-45deg, var(--hold) 0 14px, var(--ink) 14px 28px); }
+  .barrier.sent, .barrier.rejected, .barrier.failed { padding-top: 1.4rem; border-color: var(--line); }
+  .barrier.sent::before { background: var(--go); } .barrier.rejected::before, .barrier.failed::before { background: var(--stop); }
+
+  .proof { background: var(--yard); padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .proof p { max-width: 72ch; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; max-width: 62rem; background: #fff; }
+  th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pass { color: var(--go); font-weight: 600; } .fail { color: var(--stop); font-weight: 600; }
+  @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } .desk { padding-right: 1rem; } .journey { min-height: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ask the operations agent and watch it work</h1>
+  <p>One AI agent with four tools: search documents, create a ticket, check a ticket and draft an alert. It cites what it reads, and it can't send an alert until a person approves it. Northwind Logistics is a fictional company.</p>
+</header>
+<main>
+  <section class="desk" aria-label="Your request">
+    <div>
+      <label for="doc">Document</label>
+      <select id="doc"></select>
+      <div class="row">
+        <button class="btn" id="pick" type="button">Upload a document</button>
+        <button class="btn stop" id="remove" type="button" hidden>Delete this document</button>
+        <input type="file" id="file" accept=".md,.txt,.pdf" hidden>
+      </div>
+      <p class="quiet" id="docNote" role="status" style="margin-top:.5rem">Markdown, text or PDF, up to 5 MB. Its text is sent to the Gemini API.</p>
+      <details id="preview" hidden style="margin-top:.5rem"><summary>Read the document</summary><pre id="docText"></pre></details>
+    </div>
+    <form id="ask">
+      <label for="message">Request</label>
+      <textarea id="message" maxlength="2000" required></textarea>
+      <div class="row"><button class="btn main" id="send">Send to agent</button></div>
+    </form>
+    <div>
+      <h3>Try one of these</h3>
+      <div class="try" id="examples"></div>
+    </div>
+  </section>
+  <section class="journey" aria-labelledby="journeyTitle">
+    <h2 id="journeyTitle">What the agent did</h2>
+    <p class="quiet" id="status" role="status">Send a request to see each step here, from search to answer.</p>
+    <ol class="route" id="route"></ol>
+    <div id="waiting"></div>
+  </section>
+</main>
+<section class="proof" aria-labelledby="proofTitle">
+  <h2 id="proofTitle">How well it works</h2>
+  <p>Each version of the agent answered the same 20 test requests. A test passes only if the agent used the right tools and gave the right answer. These are small, made-up tests, so read them as a check for mistakes, not a guarantee.</p>
+  <div class="scroll" id="runs"></div>
+  <details><summary>See every test in the latest version</summary><div class="scroll" id="cases" style="margin-top:.75rem"></div></details>
+</section>
+<script>
+const $ = id => document.getElementById(id);
+// Everything from documents or the model is added as text, never as HTML.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c != null));
+  return node;
+}
+async function api(path, options) {
+  const r = await fetch(path, options);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : `The request failed (${r.status}).`);
+  return body;
+}
+const postJson = (path, body) => ({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+// ---------- documents ----------
+let documents = [];
+async function loadDocuments(selected = "") {
+  documents = await api("/documents");
+  $("doc").replaceChildren(el("option", { value: "", textContent: "All documents" }),
+    ...documents.map(d => el("option", { value: d.name, textContent: d.name + (d.uploaded ? " (uploaded)" : "") })));
+  $("doc").value = selected;
+  await showDocument();
+}
+async function showDocument() {
+  const name = $("doc").value;
+  $("preview").hidden = !name;
+  $("remove").hidden = !documents.some(d => d.name === name && d.uploaded);
+  if (name) $("docText").textContent = (await api("/documents/" + encodeURIComponent(name))).text;
+}
+function note(text, bad) { $("docNote").textContent = text; $("docNote").className = bad ? "error" : "quiet"; }
+$("doc").onchange = () => showDocument().catch(e => note(e.message, true));
+$("pick").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  $("pick").disabled = true;
+  note(`Reading ${file.name}`);
+  try {
+    const r = await api("/documents/" + encodeURIComponent(file.name), { method: "PUT", body: file });
+    await loadDocuments(r.name);
+    note(`${r.name} is ready. It was split into ${r.chunks} searchable ${r.chunks === 1 ? "passage" : "passages"}.`);
+  } catch (e) { note(e.message, true); }
+  $("pick").disabled = false; $("file").value = "";
+};
+$("remove").onclick = async () => {
+  const name = $("doc").value;
+  if (!confirm(`Delete ${name}? The agent will no longer be able to search it.`)) return;
+  try { await api("/documents/" + encodeURIComponent(name), { method: "DELETE" }); await loadDocuments(); note(`${name} was deleted.`); }
+  catch (e) { note(e.message, true); }
+};
+
+// ---------- the journey ----------
+const TITLES = { search_docs: "Searched the documents", create_ticket: "Created a ticket",
+                 get_ticket_status: "Checked a ticket", send_alert: "Drafted an alert" };
+function stop(title, cls, ...body) {
+  const li = el("li", { className: cls || "" }, el("h3", { textContent: title }), ...body);
+  $("route").append(li);
+  return li;
+}
+const line = (text, cls = "") => el("p", { textContent: text, className: cls });
+
+function showPassages(li, output) {
+  if (output === "NO_RELEVANT_DOCUMENTS") { li.append(line("No passage was close enough to the question, so the agent has nothing to quote.")); return; }
+  for (const part of output.split(/\n\n(?=\[\d+\] \(source: )/)) {
+    const m = part.match(/^\[\d+\] \(source: (.*); distance ([\d.]+)\)\n([\s\S]*)$/);
+    li.append(m ? el("div", { className: "passage" }, line(`${m[1]} (distance ${m[2]}, lower is closer)`, "quiet"), m[3].split("\n").slice(1).join("\n"))
+                : el("div", { className: "passage", textContent: part }));
+  }
+}
+function field(label, input) { return el("label", {}, label, input); }
+function approvalBox(alert) {
+  const box = el("div", { className: "barrier " + alert.status });
+  if (alert.status !== "pending" && alert.status !== "failed") {
+    const text = { sent: `Approved by ${alert.decided_by}: [${alert.final_severity}] ${alert.final_message}`,
+                   rejected: `Rejected by ${alert.decided_by}. Nothing was sent.`, sending: "Sending now." }[alert.status];
+    box.append(line(text), "");
+    return box;
+  }
+  const severity = el("select", {}, ...["SEV-1", "SEV-2", "SEV-3"].map(s => el("option", { textContent: s })));
+  severity.value = alert.final_severity || alert.severity;
+  const message = el("textarea", { value: alert.final_message || alert.message, maxLength: 1500 });
+  const who = el("input", { type: "text", maxLength: 100, autocomplete: "name" });
+  const problem = line(alert.status === "failed" ? alert.result : "", "error");
+  problem.setAttribute("role", "alert");
+  const decide = async action => {
+    if (!who.value.trim()) { problem.textContent = "Enter your name so the decision is recorded."; who.focus(); return; }
+    const body = { decided_by: who.value.trim() };
+    if (action === "approve") { if (!message.value.trim()) { problem.textContent = "Enter a message."; return; } Object.assign(body, { severity: severity.value, message: message.value.trim() }); }
+    box.querySelectorAll("button").forEach(b => b.disabled = true);
+    try { await api(`/alerts/${+alert.id.slice(4)}/${action}`, postJson("", body)); } catch (e) { problem.textContent = e.message; }
+    const fresh = (await api("/alerts")).find(a => a.id === alert.id);
+    const li = box.closest("li"), next = approvalBox(fresh);
+    box.replaceWith(next);
+    if (li && !["pending", "failed"].includes(fresh.status)) {
+      li.classList.remove("held");
+      if (fresh.status === "sent") stop("Sent after approval", "end", line(`${fresh.id} went out after ${fresh.decided_by} approved it.`), line(fresh.result, "quiet"));
+      if (fresh.status === "rejected") stop("Rejected", "end", line(`${fresh.decided_by} rejected ${fresh.id}. Nothing was sent.`));
+    }
+  };
+  box.append(line(`${alert.id} is waiting for a person. Nothing has been sent.`),
+    alert.reason ? line("Agent's reason: " + alert.reason, "quiet") : "",
+    field("Severity", severity), field("Message", message), field("Your name", who), problem,
+    el("div", { className: "row" }, el("button", { type: "button", className: "btn go", textContent: "Approve and send", onclick: () => decide("approve") }),
+      el("button", { type: "button", className: "btn stop", textContent: "Reject", onclick: () => decide("reject") })));
+  return box;
+}
+function boldText(text) {      // **bold** from the model becomes <strong>, everything else stays plain text
+  return el("p", { className: "answer" }, ...text.split(/\*\*(.+?)\*\*/).map((t, i) => i % 2 ? el("strong", { textContent: t }) : t));
+}
+async function showEvent(event, stops) {
+  if (event.type === "tool_call") {
+    const a = event.args;
+    const li = stop(TITLES[event.name] || event.name);
+    if (event.name === "search_docs") li.append(line(`Looked for: ${a.query}`));
+    if (event.name === "create_ticket") li.append(line(a.title), line(a.description, "quiet"));
+    if (event.name === "get_ticket_status") li.append(line(a.ticket_id));
+    stops[event.id] = li;
+  } else if (event.type === "tool_result") {
+    const li = stops[event.id], id = (event.output.match(/ALR-\d+/) || [])[0];
+    if (event.name === "search_docs") showPassages(li, event.output);
+    else if (event.name === "send_alert" && id) {
+      li.classList.add("held");
+      li.append(approvalBox((await api("/alerts")).find(x => x.id === id)));
+    } else li.append(line(event.output));
+  } else if (event.type === "answer") {
+    stop("Answered", "end", boldText(event.answer));
+    $("status").textContent = `Finished in ${event.latency_s} seconds.`;
+  } else {
+    stop("Stopped", "bad", line(event.message, "error"));
+    $("status").textContent = "The agent could not finish.";
+  }
+}
+$("ask").onsubmit = async e => {
+  e.preventDefault();
+  const message = $("message").value.trim(), source = $("doc").value || null;
+  if (!message) return;
+  $("send").disabled = true;
+  $("route").replaceChildren(); $("waiting").replaceChildren();
+  $("status").textContent = "The agent is working.";
+  stop("Received your request", "", line(message), line(source ? `Searching only ${source}` : "Searching all documents", "quiet"));
+  if (innerWidth <= 800) $("journeyTitle").scrollIntoView();
+  try {
+    const r = await fetch("/chat/stream", postJson("", { message, source }));
+    if (!r.ok) throw new Error((await r.json()).detail);
+    const reader = r.body.pipeThrough(new TextDecoderStream()).getReader(), stops = {};
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const lines = (buffer + value).split("\n");
+      buffer = lines.pop();
+      for (const l of lines) await showEvent(JSON.parse(l), stops);
+    }
+  } catch (err) { await showEvent({ type: "error", message: `The page lost contact with the agent: ${err.message}` }, {}); }
+  $("send").disabled = false;
+};
+const EXAMPLES = ["How many leave days can I carry over, and when do they expire?", "Does the company pay for gym memberships?",
+  "My laptop screen is cracked. Please raise a ticket for it.", "Payments are failing for many customers on the booking site. Alert the team."];
+$("examples").append(...EXAMPLES.map(t => el("button", { type: "button", textContent: t,
+  onclick: () => { $("doc").value = ""; showDocument(); $("message").value = t; $("send").focus(); } })));
+
+// ---------- alerts left over from earlier, and results ----------
+async function loadWaiting() {
+  const open = (await api("/alerts")).filter(a => ["pending", "failed"].includes(a.status));
+  if (open.length) $("waiting").replaceChildren(el("h3", { textContent: "Still waiting from earlier", style: "margin-top:2rem" }), ...open.map(approvalBox));
+}
+const RUN_NAMES = { baseline: "One-sentence instructions", after_fix: "Strict rules added", fix2: "Search cut-off adjusted", approval: "Human approval added" };
+const table = (heads, rows) => el("table", {}, el("thead", {}, el("tr", {}, ...heads.map(h => el("th", { scope: "col", textContent: h })))), el("tbody", {}, ...rows));
+async function loadResults() {
+  const runs = await api("/evaluation");
+  const count = (cases, f) => `${cases.filter(f).length} of ${cases.length}`;
+  $("runs").replaceChildren(table(["Version", "Tests passed", "Right tools", "Refused when it should"], runs.map(r => el("tr", {},
+    el("td", { textContent: RUN_NAMES[r.label] || r.label }), el("td", { className: "num", textContent: count(r.cases, c => c.passed) }),
+    el("td", { className: "num", textContent: count(r.cases, c => c.tools_ok) }),
+    el("td", { className: "num", textContent: count(r.cases.filter(c => c.type === "refuse"), c => c.answer_ok) })))));
+  const last = runs.at(-1);
+  if (last) $("cases").replaceChildren(table(["Request", "Agent's answer", "Result"], last.cases.map(c => el("tr", {},
+    el("td", { textContent: c.message }), el("td", { textContent: c.answer }),
+    el("td", {}, el("span", { className: c.passed ? "pass" : "fail", textContent: c.passed ? "Pass" : "Fail" }), c.passed ? "" : line(c.reasons.join("; "), "quiet"))))));
+}
+loadDocuments().catch(e => note(e.message, true));
+loadWaiting().catch(() => {});
+loadResults().catch(e => $("runs").replaceChildren(line(e.message, "error")));
+</script>
+</body>
+</html>

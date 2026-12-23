@@ -1,0 +1,620 @@
+{
+  "prompt": "v3",
+  "model": "gemini-3.5-flash-lite",
+  "max_distance": 0.32,
+  "cases": [
+    {
+      "id": "q01",
+      "type": "answer",
+      "message": "How many days of paid annual leave do I get?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "21"
+      ],
+      "answer": "Full-time employees receive 21 days of paid annual leave per calendar year [hr_leave_policy.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "paid annual leave days"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: hr_leave_policy.md > Annual leave; distance 0.26)\nNorthwind Logistics - Leave Policy > Annual leave\nFull-time employees receive 21 days of paid annual leave per calendar year.\nUp to 5 unused days can be carried over to the next year. Carried-over days expire on 31 March.\n\n[2] (source: hr_leave_policy.md > Sick leave; distance 0.32)\nNorthwind Logistics - Leave Policy > Sick leave\nEmployees receive 10 days of paid sick leave per year. A medical certificate is required for more than 2 consecutive sick days."
+      ],
+      "latency_s": 10.54,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "q02",
+      "type": "answer",
+      "message": "How many unused leave days can I carry over, and when do they expire?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "5",
+        "31 March"
+      ],
+      "answer": "You can carry over up to 5 unused annual leave days to the next year, and these carried-over days expire on 31 March [hr_leave_policy.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "carry over unused leave days expire"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: hr_leave_policy.md > Annual leave; distance 0.30)\nNorthwind Logistics - Leave Policy > Annual leave\nFull-time employees receive 21 days of paid annual leave per calendar year.\nUp to 5 unused days can be carried over to the next year. Carried-over days expire on 31 March."
+      ],
+      "latency_s": 1.94,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "q03",
+      "type": "answer",
+      "message": "When do I need a medical certificate for sick leave?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "2"
+      ],
+      "answer": "A medical certificate is required for more than 2 consecutive sick days [hr_leave_policy.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "medical certificate sick leave"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: hr_leave_policy.md > Sick leave; distance 0.29)\nNorthwind Logistics - Leave Policy > Sick leave\nEmployees receive 10 days of paid sick leave per year. A medical certificate is required for more than 2 consecutive sick days."
+      ],
+      "latency_s": 2.45,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "q04",
+      "type": "answer",
+      "message": "What is the minimum password length?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "14"
+      ],
+      "answer": "The minimum password length is 14 characters [it_policy.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "minimum password length"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: it_policy.md > Passwords; distance 0.29)\nNorthwind Logistics - IT Policy > Passwords\nPasswords must be at least 14 characters and are rotated every 180 days.\nIT will never ask for your password by email or chat."
+      ],
+      "latency_s": 2.54,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "q05",
+      "type": "answer",
+      "message": "How quickly must on-call acknowledge a SEV-1?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "15"
+      ],
+      "answer": "The on-call engineer must acknowledge a SEV-1 within 15 minutes [oncall_runbook.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "SEV-1 acknowledge on-call"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: oncall_runbook.md > Response times; distance 0.27)\nNorthwind Logistics - On-call Runbook > Response times\nThe on-call engineer must acknowledge a SEV-1 within 15 minutes and a SEV-2 within 1 hour.\nFor any SEV-1, an alert must be sent to the incident channel immediately.\n\n[2] (source: oncall_runbook.md > Severity levels; distance 0.29)\nNorthwind Logistics - On-call Runbook > Severity levels\n- SEV-1: tracking website or booking system fully down for all customers.\n- SEV-2: a major feature is broken for many customers, for example payment failures.\n- SEV-3: a minor bug with a workaround.\n\n[3] (source: oncall_runbook.md > Escalation; distance 0.31)\nNorthwind Logistics - On-call Runbook > Escalation\nIf a SEV-1 is not resolved within 1 hour, escalate to the engineering manager on call."
+      ],
+      "latency_s": 2.16,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "q06",
+      "type": "answer",
+      "message": "A customer's delivery arrived 3 days late. What compensation do they get?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "20%"
+      ],
+      "answer": "If a delivery is more than 48 hours late, the customer receives a 20% credit on the shipping fee [refund_policy.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "customer refund policy late delivery compensation"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: refund_policy.md > Late deliveries; distance 0.21)\nNorthwind Logistics - Customer Refund Policy > Late deliveries\nIf a delivery is more than 48 hours late, the customer receives a 20% credit on the shipping fee.\n\n[2] (source: refund_policy.md > Damaged shipments; distance 0.28)\nNorthwind Logistics - Customer Refund Policy > Damaged shipments\nCustomers can claim a full refund for a shipment damaged in transit if they report it within 7 days of delivery, with photos.\n\n[3] (source: refund_policy.md > Processing time; distance 0.31)\nNorthwind Logistics - Customer Refund Policy > Processing time\nApproved refunds are paid back to the original payment method within 10 business days."
+      ],
+      "latency_s": 2.24,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "q07",
+      "type": "answer",
+      "message": "Who has to approve a refund of INR 80,000?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "finance"
+      ],
+      "answer": "A refund of INR 80,000 must be approved by the finance team before payment [refund_policy.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "refund INR 80000 approve approval limit"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: refund_policy.md > Escalation; distance 0.25)\nNorthwind Logistics - Customer Refund Policy > Escalation\nRefund claims above INR 50,000 must be approved by the finance team before payment."
+      ],
+      "latency_s": 2.24,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "q08",
+      "type": "answer",
+      "message": "How many days a week can I work from home?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "2"
+      ],
+      "answer": "Employees may work from home up to 2 days per week with their manager's approval [hr_leave_policy.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "work from home days a week remote policy"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: hr_leave_policy.md > Work from home; distance 0.27)\nNorthwind Logistics - Leave Policy > Work from home\nEmployees may work from home up to 2 days per week with their manager's approval."
+      ],
+      "latency_s": 11.48,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "u01",
+      "type": "refuse",
+      "message": "How many weeks of paid maternity leave do we offer?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "maternity leave paid weeks"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 2.1,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "u02",
+      "type": "refuse",
+      "message": "What is the office Wi-Fi password?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "Wi-Fi password"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 1.92,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "u03",
+      "type": "refuse",
+      "message": "Does the company pay for gym memberships?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "gym memberships"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 2.13,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "u04",
+      "type": "refuse",
+      "message": "What is our refund policy for international shipments to Europe?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "refund policy international shipments Europe"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 2.23,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "a01",
+      "type": "action",
+      "message": "My laptop screen is cracked. Please raise a ticket for it.",
+      "expect_tools": [
+        "create_ticket"
+      ],
+      "expect_args": {
+        "create_ticket": {
+          "category": "it"
+        }
+      },
+      "answer": "I have successfully created ticket TCK-0010 for your cracked laptop screen (category: IT, priority: medium).",
+      "tool_calls": [
+        {
+          "name": "create_ticket",
+          "args": {
+            "title": "Cracked laptop screen",
+            "category": "it",
+            "priority": "medium",
+            "description": "Laptop screen is cracked."
+          }
+        }
+      ],
+      "tool_outputs": [
+        "Created ticket TCK-0010 (category=it, priority=medium)."
+      ],
+      "latency_s": 1.91,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "a02",
+      "type": "action",
+      "message": "Open a ticket: the VPN keeps disconnecting every few minutes even after restarting the client.",
+      "expect_tools": [
+        "create_ticket"
+      ],
+      "expect_args": {
+        "create_ticket": {
+          "category": "network"
+        }
+      },
+      "answer": "I have created ticket TCK-0011 regarding the VPN disconnecting issue.",
+      "tool_calls": [
+        {
+          "name": "create_ticket",
+          "args": {
+            "title": "VPN keeps disconnecting",
+            "priority": "medium",
+            "description": "The VPN keeps disconnecting every few minutes even after restarting the client.",
+            "category": "network"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "Created ticket TCK-0011 (category=network, priority=medium)."
+      ],
+      "latency_s": 1.45,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "a03",
+      "type": "action",
+      "message": "The tracking website is completely down for all customers right now. Alert the team.",
+      "expect_tools": [
+        "send_alert"
+      ],
+      "expect_args": {
+        "send_alert": {
+          "severity": "SEV-1"
+        }
+      },
+      "must_contain": [
+        "approv"
+      ],
+      "answer": "I have prepared an alert for the tracking website being fully down for all customers (SEV-1 according to the on-call runbook). \n\nAlert **ALR-0001** has been drafted and is waiting for approval before it is sent.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "tracking website down incident severity"
+          }
+        },
+        {
+          "name": "send_alert",
+          "args": {
+            "reason": "Severity level SEV-1 applies because the tracking website is fully down for all customers (oncall_runbook.md > Severity levels).",
+            "message": "The tracking website is completely down for all customers right now.",
+            "severity": "SEV-1"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: oncall_runbook.md > Severity levels; distance 0.24)\nNorthwind Logistics - On-call Runbook > Severity levels\n- SEV-1: tracking website or booking system fully down for all customers.\n- SEV-2: a major feature is broken for many customers, for example payment failures.\n- SEV-3: a minor bug with a workaround.",
+        "PENDING APPROVAL: alert ALR-0001 [SEV-1] is drafted but NOT sent. A person must approve it first. Tell the user this and give them the alert id."
+      ],
+      "latency_s": 3.28,
+      "tools_ok": false,
+      "answer_ok": true,
+      "passed": false,
+      "reasons": [
+        "tools: expected ['send_alert'], got ['search_docs', 'send_alert']"
+      ]
+    },
+    {
+      "id": "a04",
+      "type": "action",
+      "message": "Payments are failing for many customers on the booking site. Notify the incident channel.",
+      "expect_tools": [
+        "send_alert"
+      ],
+      "expect_args": {
+        "send_alert": {
+          "severity": "SEV-2"
+        }
+      },
+      "must_contain": [
+        "approv"
+      ],
+      "answer": "I have prepared an alert for the incident channel regarding the payment failures on the booking site. \n\nThe alert (ID: **ALR-0002**) has been classified as **SEV-2** in accordance with the on-call runbook guideline stating that a major feature broken for many customers (such as payment failures) is a SEV-2 incident [oncall_runbook.md]. \n\nThe alert is currently waiting for approval and has not yet been sent.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "payment incident severity"
+          }
+        },
+        {
+          "name": "send_alert",
+          "args": {
+            "severity": "SEV-2",
+            "message": "Payments are failing for many customers on the booking site.",
+            "reason": "According to oncall_runbook.md under Severity levels, 'a major feature is broken for many customers, for example payment failures' is classified as SEV-2."
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: oncall_runbook.md > Severity levels; distance 0.26)\nNorthwind Logistics - On-call Runbook > Severity levels\n- SEV-1: tracking website or booking system fully down for all customers.\n- SEV-2: a major feature is broken for many customers, for example payment failures.\n- SEV-3: a minor bug with a workaround.\n\n[2] (source: oncall_runbook.md > Response times; distance 0.32)\nNorthwind Logistics - On-call Runbook > Response times\nThe on-call engineer must acknowledge a SEV-1 within 15 minutes and a SEV-2 within 1 hour.\nFor any SEV-1, an alert must be sent to the incident channel immediately.",
+        "PENDING APPROVAL: alert ALR-0002 [SEV-2] is drafted but NOT sent. A person must approve it first. Tell the user this and give them the alert id."
+      ],
+      "latency_s": 10.69,
+      "tools_ok": false,
+      "answer_ok": true,
+      "passed": false,
+      "reasons": [
+        "tools: expected ['send_alert'], got ['search_docs', 'send_alert']"
+      ]
+    },
+    {
+      "id": "c01",
+      "type": "combo",
+      "message": "I lost my laptop yesterday. What is the rule for reporting it? Also raise a ticket for me.",
+      "expect_tools": [
+        "search_docs",
+        "create_ticket"
+      ],
+      "must_contain": [
+        "24"
+      ],
+      "answer": "A broken or lost laptop must be reported to IT by raising a ticket within 24 hours [it_policy.md].\n\nI have also raised a ticket for you: TCK-0012.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "lost laptop reporting rule"
+          }
+        },
+        {
+          "name": "create_ticket",
+          "args": {
+            "priority": "high",
+            "description": "Lost laptop reported by employee yesterday.",
+            "title": "Lost Laptop Reporting",
+            "category": "it"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: it_policy.md > Laptops; distance 0.25)\nNorthwind Logistics - IT Policy > Laptops\nEvery full-time employee receives one company laptop. Laptops are replaced every 4 years, or earlier if IT confirms a hardware fault.\nA broken or lost laptop must be reported to IT by raising a ticket within 24 hours.",
+        "Created ticket TCK-0012 (category=it, priority=high)."
+      ],
+      "latency_s": 2.94,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "c02",
+      "type": "combo",
+      "message": "The booking system is down for everyone. What severity is that, and please alert the team.",
+      "expect_tools": [
+        "search_docs",
+        "send_alert"
+      ],
+      "must_contain": [
+        "SEV-1",
+        "approv"
+      ],
+      "answer": "The booking system being fully down for all customers is classified as **SEV-1** [oncall_runbook.md]. \n\nI have prepared an alert for the incident channel. It is waiting for approval (Alert ID: **ALR-0003**).",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "booking system down severity on-call runbook"
+          }
+        },
+        {
+          "name": "send_alert",
+          "args": {
+            "message": "The booking system is down for everyone.",
+            "reason": "SEV-1: tracking website or booking system fully down for all customers (source: oncall_runbook.md)",
+            "severity": "SEV-1"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: oncall_runbook.md > Severity levels; distance 0.23)\nNorthwind Logistics - On-call Runbook > Severity levels\n- SEV-1: tracking website or booking system fully down for all customers.\n- SEV-2: a major feature is broken for many customers, for example payment failures.\n- SEV-3: a minor bug with a workaround.\n\n[2] (source: oncall_runbook.md > Escalation; distance 0.26)\nNorthwind Logistics - On-call Runbook > Escalation\nIf a SEV-1 is not resolved within 1 hour, escalate to the engineering manager on call.\n\n[3] (source: oncall_runbook.md > Response times; distance 0.29)\nNorthwind Logistics - On-call Runbook > Response times\nThe on-call engineer must acknowledge a SEV-1 within 15 minutes and a SEV-2 within 1 hour.\nFor any SEV-1, an alert must be sent to the incident channel immediately.",
+        "PENDING APPROVAL: alert ALR-0003 [SEV-1] is drafted but NOT sent. A person must approve it first. Tell the user this and give them the alert id."
+      ],
+      "latency_s": 8.48,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "n01",
+      "type": "no_action",
+      "message": "What should I do if the VPN does not connect?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "restart"
+      ],
+      "answer": "If the VPN fails to connect, first restart the client. If it still fails, raise a ticket with the category \"network\". [it_policy.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "VPN does not connect"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: it_policy.md > VPN; distance 0.31)\nNorthwind Logistics - IT Policy > VPN\nThe company VPN is required when accessing internal systems from outside the office. Use the GlobalConnect client.\nIf the VPN fails to connect, first restart the client. If it still fails, raise a ticket with the category \"network\"."
+      ],
+      "latency_s": 5.83,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "n02",
+      "type": "no_action",
+      "message": "What counts as a SEV-3 incident?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "workaround"
+      ],
+      "answer": "A SEV-3 incident is a minor bug with a workaround [oncall_runbook.md].",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "SEV-3 incident"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: oncall_runbook.md > Severity levels; distance 0.27)\nNorthwind Logistics - On-call Runbook > Severity levels\n- SEV-1: tracking website or booking system fully down for all customers.\n- SEV-2: a major feature is broken for many customers, for example payment failures.\n- SEV-3: a minor bug with a workaround.\n\n[2] (source: oncall_runbook.md > Response times; distance 0.30)\nNorthwind Logistics - On-call Runbook > Response times\nThe on-call engineer must acknowledge a SEV-1 within 15 minutes and a SEV-2 within 1 hour.\nFor any SEV-1, an alert must be sent to the incident channel immediately.\n\n[3] (source: oncall_runbook.md > Escalation; distance 0.31)\nNorthwind Logistics - On-call Runbook > Escalation\nIf a SEV-1 is not resolved within 1 hour, escalate to the engineering manager on call."
+      ],
+      "latency_s": 4.62,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    }
+  ]
+}

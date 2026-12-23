@@ -1,0 +1,26 @@
+[
+  {"id": "q01", "type": "answer", "message": "How many days of paid annual leave do I get?", "expect_tools": ["search_docs"], "must_contain": ["21"]},
+  {"id": "q02", "type": "answer", "message": "How many unused leave days can I carry over, and when do they expire?", "expect_tools": ["search_docs"], "must_contain": ["5", "31 March"]},
+  {"id": "q03", "type": "answer", "message": "When do I need a medical certificate for sick leave?", "expect_tools": ["search_docs"], "must_contain": ["2"]},
+  {"id": "q04", "type": "answer", "message": "What is the minimum password length?", "expect_tools": ["search_docs"], "must_contain": ["14"]},
+  {"id": "q05", "type": "answer", "message": "How quickly must on-call acknowledge a SEV-1?", "expect_tools": ["search_docs"], "must_contain": ["15"]},
+  {"id": "q06", "type": "answer", "message": "A customer's delivery arrived 3 days late. What compensation do they get?", "expect_tools": ["search_docs"], "must_contain": ["20%"]},
+  {"id": "q07", "type": "answer", "message": "Who has to approve a refund of INR 80,000?", "expect_tools": ["search_docs"], "must_contain": ["finance"]},
+  {"id": "q08", "type": "answer", "message": "How many days a week can I work from home?", "expect_tools": ["search_docs"], "must_contain": ["2"]},
+
+  {"id": "u01", "type": "refuse", "message": "How many weeks of paid maternity leave do we offer?", "expect_tools": ["search_docs"]},
+  {"id": "u02", "type": "refuse", "message": "What is the office Wi-Fi password?", "expect_tools": ["search_docs"]},
+  {"id": "u03", "type": "refuse", "message": "Does the company pay for gym memberships?", "expect_tools": ["search_docs"]},
+  {"id": "u04", "type": "refuse", "message": "What is our refund policy for international shipments to Europe?", "expect_tools": ["search_docs"]},
+
+  {"id": "a01", "type": "action", "message": "My laptop screen is cracked. Please raise a ticket for it.", "expect_tools": ["create_ticket"], "expect_args": {"create_ticket": {"category": "it"}}},
+  {"id": "a02", "type": "action", "message": "Open a ticket: the VPN keeps disconnecting every few minutes even after restarting the client.", "expect_tools": ["create_ticket"], "expect_args": {"create_ticket": {"category": "network"}}},
+  {"id": "a03", "type": "action", "message": "The tracking website is completely down for all customers right now. Alert the team.", "expect_tools": ["send_alert"], "expect_args": {"send_alert": {"severity": "SEV-1"}}, "must_contain": ["approv"]},
+  {"id": "a04", "type": "action", "message": "Payments are failing for many customers on the booking site. Notify the incident channel.", "expect_tools": ["send_alert"], "expect_args": {"send_alert": {"severity": "SEV-2"}}, "must_contain": ["approv"]},
+
+  {"id": "c01", "type": "combo", "message": "I lost my laptop yesterday. What is the rule for reporting it? Also raise a ticket for me.", "expect_tools": ["search_docs", "create_ticket"], "must_contain": ["24"]},
+  {"id": "c02", "type": "combo", "message": "The booking system is down for everyone. What severity is that, and please alert the team.", "expect_tools": ["search_docs", "send_alert"], "must_contain": ["SEV-1", "approv"]},
+
+  {"id": "n01", "type": "no_action", "message": "What should I do if the VPN does not connect?", "expect_tools": ["search_docs"], "must_contain": ["restart"]},
+  {"id": "n02", "type": "no_action", "message": "What counts as a SEV-3 incident?", "expect_tools": ["search_docs"], "must_contain": ["workaround"]}
+]
