@@ -1,0 +1,662 @@
+{
+  "prompt": "v4",
+  "model": "gemini-3.1-flash-lite",
+  "max_distance": 0.32,
+  "cases": [
+    {
+      "id": "g01",
+      "type": "answer",
+      "message": "How many weeks of paid parental leave do I get?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "16"
+      ],
+      "answer": "GitLab provides 16 weeks of paid Parental Leave. [leave_types.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "paid parental leave weeks"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: leave_types.md > GitLab Parental Leave > Eligibility, Entitlement and Planning Your Leave; distance 0.28)\nLeave Types > GitLab Parental Leave > Eligibility, Entitlement and Planning Your Leave\n- We encourage you to begin your leave when your child arrives to maximize time with your family. If you prefer to start on a different date, please connect with the Absence Management team to review your request.\n- You may take your Parental Leave all at once or split it into up to three segments. Read more here about how you should communicate and prepare for planned time away.\n- When calculating leave dates, GitLab uses a 1/7 formula (1 week = 7 days), meaning if you return on a Monday, your leave ends on Sunday.\n- If your Parental Leave falls within the 4 scheduled Family and Friends Days, your parental leave will be extended by 4 days.\n- ***FAQ: What happens with public holidays while I'm on Parental Leave?***\n\n[2] (source: leave_types.md > GitLab Parental Leave > Eligibility, Entitlement and Planning Your Leave; distance 0.28)\nLeave Types > GitLab Parental Leave > Eligibility, Entitlement and Planning Your Leave\nGitLab's Parental Leave is available for any active team member (regardless of gender) who becomes a parent through childbirth, adoption, fostering, or surrogacy (intended parent) while working at GitLab. This benefit is available from your first day of employment, provided your child was born, newly adopted, newly placed in your foster care, or born via surrogacy during your employment at GitLab.\nGitLab provides 16 weeks of paid Parental Leave, which must be used prior to the child's first birthday, the first anniversary of the adoption, the first anniversary of the foster placement, or the first anniversary of the birth (for surrogacy). Team members are encouraged to decide for themselves how much time they'd like to take, but there are some parameters to keep in mind when planning your leave:\n\n[3] (source: leave_types.md > GitLab Parental Leave; distance 0.29)\nLeave Types > GitLab Parental Leave\n*GitLab’s paid Parental Leave is available for any active team member (regardless of gender) who becomes a parent through childbirth or adoption while working at GitLab. The information in this section is specific to GitLab’s 16-week paid Parental Leave. Different countries or US states may provide team members with their own statutory Parental Leave benefits. Please review your country/state Parental Leave benefits for more information on how to apply and tenure requirements (if applicable).*\n\n[4] (source: leave_types.md > GitLab Parental Leave > Pay While on Parental Leave; distance 0.30)\nLeave Types > GitLab Parental Leave > Pay While on Parental Leave\nEligible team members will receive 100% of their weekly wages through the GitLab Paid Parental Leave. If you live in a country or US state where a statutory benefit is available, you will be *required* to apply for statutory leave pay (if eligible), and GitLab will supplement your pay to equal 100% of your weekly wages. You will not receive more than 100% of your wages with statutory leave and Parental Leave combined.\n***FAQ: I’m in a Sales role and receive commission. How is that impacted while on Parental Leave?***\n- For information about attainment, quota, or commissions while on parental leave, this policy found in the internal handbook may help. If this doesn't answer your questions or you have specific questions about your scenario, please submit a Compass ticket to the sales commission team directly, as they administer the Sales Incentives policies that apply for commission eligible team members on LOA.\n\n[5] (source: leave_types.md > GitLab Parental Leave > Supplement with Paid Time Off; distance 0.32)\nLeave Types > GitLab Parental Leave > Supplement with Paid Time Off\nIf you need additional time after your Parental Leave:\n- You may utilize GitLab's Flexible Paid Time Off policy with manager coordination. If business critical deadlines will be missed, your Manager may ask you to change the dates.\n- Discuss this with your manager following standard PTO guidelines (double the amount of notice as time requested).\n- Submit PTO dates in Workday by selecting \"Paid Time Off\" and notify the Absence Management team.\nYou may not extend paid parental leave through the use of Paid Caregiver Sick Time, unless you have a family member with a serious health condition."
+      ],
+      "latency_s": 6.06,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "g02",
+      "type": "answer",
+      "message": "After how many consecutive days off do I need special permission?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "25"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "consecutive days off special permission"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 8.79,
+      "tools_ok": true,
+      "answer_ok": false,
+      "passed": false,
+      "reasons": [
+        "answer: missing ['25']"
+      ]
+    },
+    {
+      "id": "g03",
+      "type": "answer",
+      "message": "What is the hotel limit per night on a business trip?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "300"
+      ],
+      "answer": "Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\nHowever, the lodging policy in Navan uses a \"Dynamic Policy\" that calculates a fair market price for every search based on travel dates and destinations. This allows for some flexibility if the $300 USD limit is not applicable to a specific area. Any purchases that are over 20% of the Dynamic Policy will be flagged for further review by your manager. [expenses.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "hotel limit per night business trip"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: expenses.md > 4. PROCEDURES > Hotels; distance 0.25)\nGlobal Travel and Expense Policy > 4. PROCEDURES > Hotels\n- When hotel rooms are booked outside Navan - approval required by Manager and AP Admin.\n- Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7 day booking lead time.\n- However, the lodging policy in Navan is set up as a “Dynamic Policy” which calculates a fair market price for every search based on travel dates and destinations. This allows for some room in price in case the $300 USD limit is really not applicable to that area. And similar to airfare, any purchases that are over 20% of the Dynamic Policy will be flagged for further review by your manager.\n- Always choose the refundable room booking unless the only available option is a non refundable room.\n- The exception is the Corporate Events hotel room blocks organized by the internal team or if the conference hotel room block has better pricing than Navan.\n\n[2] (source: expenses.md > 4. PROCEDURES > Hotels > Additional Hotel Guidelines; distance 0.28)\nGlobal Travel and Expense Policy > 4. PROCEDURES > Hotels > Additional Hotel Guidelines\n- Dry cleaning is allowable if the stay is over 5 days. Room service is allowable as a meal for e.g. breakfast/lunch/dinner.\n- Meals are to be segregated from the hotel bill and tagged under \"Meals Company Provided\" Category.\n- Parking must be segregated and tagged under \"Transportation\".\n- Movies, mini bars are not allowed as a claim.\n\n[3] (source: expenses.md > 3. General Guidelines; distance 0.28)\nGlobal Travel and Expense Policy > 3. General Guidelines\n- The maximum monthly limit to be reimbursed is $10K USD (or local currency equivalent). Once this limit has been reached, all expense items will need to be approved by the A/P team and the line manager in Navan.  This limit may be increased for Team Members whose positions require more spend (eg. Field Marketing), but the increase request needs to be submitted via an issue for approval by the VP or higher in the Accounting Organization. Due to the nature of their roles, E-Group members have a maximum monthly limit to be reimbursed of $20K USD before additional approvals are required.\n- Expenditures related to client entertainment or marketing must be necessary, prudent, and job-related.\n- Expenses that span longer than a month must be submitted on a monthly basis (eg. Although you paid for a year upfront for the internet, you must divide the total by 12 months and submit the cost monthly).\n\n[4] (source: expenses.md > 4. PROCEDURES > Hotels; distance 0.28)\nGlobal Travel and Expense Policy > 4. PROCEDURES > Hotels\n- The hotel room block's pricing is generally within the bounds of the $300USD/night and in the event it is over that amount, please contact the AP team for an exception to be granted.\n- Conference hotel room blocks or Corporate Events organized blocks will still need to be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n- Always bring a credit card with you when traveling for company business if you have one. Hotels will generally expect you to have a physical credit card to present upon check-in. This credit card will be kept on file for the duration of your stay. Even if your lodging was pre-paid by the company or by using a company credit card, the Hotel may still require a card to be on file for \"incidentals\".\n\n[5] (source: expenses.md > 4. PROCEDURES > Hotels > Self Stay Incentive Policy; distance 0.29)\nGlobal Travel and Expense Policy > 4. PROCEDURES > Hotels > Self Stay Incentive Policy\n- If you decide to stay with friends or family instead of a hotel / Airbnb for a business trip, you may expense up to a $50 appropriate host/hostess gift. You will need to attach the invoice verifying the gift purchased to your Navan expense submission. (Cash is not allowed for tax purposes).\n**Expense Type / Navan Policy Category:** Lodging\n\n[6] (source: expenses.md > 4. PROCEDURES > Meals: Company Provided while Traveling; distance 0.30)\nGlobal Travel and Expense Policy > 4. PROCEDURES > Meals: Company Provided while Traveling\n- Meals while traveling on Company business  are reimbursable, up to $120 USD (or local equivalent currency) per day.\n- Each Team Member must submit their own receipts for reimbursement, so ensure to separate billing when going to meals with groups of Team Members. If this is not practicable to do due to the group size, then the most senior Team Member present should pay the bill and submit for reimbursement. Non compliant spend will be forwarded to the most senior person for approval in Navan.\n- To be used for team activities and food/beverages associated with travel on Company business. Refer to our Travel Handbook Page.\n- Tips are acceptable up to 20% and should be detailed accordingly in the description box. This should be included in the final price to stay within the Policy limits. For US team members, cash tips under $50 do not need a receipt."
+      ],
+      "latency_s": 5.41,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "g04",
+      "type": "answer",
+      "message": "How much can a new hire claim to set up a home office?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "1,500"
+      ],
+      "answer": "New hires receive a 1,500 USD (or equivalent local currency) stipend to help set up their home office in their first year. You should purchase the items you need using your own funds and submit a claim in Navan for reimbursement using the Expense Type: \"Work From Home – New Hire Stipend.\" [expenses.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "home office setup allowance new hire"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: expenses.md > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment > New Hires- 1,500 USD (or equivalent local currency) Guidelines; distance 0.21)\nGlobal Travel and Expense Policy > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment > New Hires- 1,500 USD (or equivalent local currency) Guidelines\n- Purchase the items you need using your own funds and submit a claim in Navan for reimbursement. Select the Expense Type: Work From Home – New Hire Stipend.\n- Please ensure any equipment purchased is compliant with policy. See below for listing.\n\n[2] (source: expenses.md > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment; distance 0.22)\nGlobal Travel and Expense Policy > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment\n- These amounts were set after a thorough analysis and review of Team Members' expense data during the previous two years and benchmarked with other remote companies. Anything over this amount will be at the expense of the Team Member and no exceptions will be made.\n- As you onboard and start your GitLab journey, new hires will receive a 1,500 USD (or equivalent local currency) stipend to help you towards setting up your home office in your first year. Purchase the items you need using your own funds and submit a claim in Navan for reimbursement. Select the Expense Type: Work From Home – New Hire Stipend.\n\n[3] (source: expenses.md > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment; distance 0.29)\nGlobal Travel and Expense Policy > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment\n- Existing Team Members will get a yearly refresh of 500 USD (or equivalent local currency) to purchase upgrades, replacements, or enhancements to your home office setup. This only applies to Team Members who have been employed the entire previous calendar year. This excludes laptops - please connect with the IT team if you require a replacement laptop.\n- We want you to set up your office the way you want it. Although we don't want to put any restrictions regarding which office equipment you may purchase, we would like to outline what is covered under the term Office Equipment.\n- What's included - Essential items which you will need to ensure you are able to perform your role in GitLab should include chair, desk, monitor, Laptop (provided), headset, external mic, external keyboard and external mouse.\n\n[4] (source: expenses.md > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment > Existing Team Members- 500 USD (or equivalent local currency) Refresh Guidelines; distance 0.29)\nGlobal Travel and Expense Policy > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment > Existing Team Members- 500 USD (or equivalent local currency) Refresh Guidelines\n- This is a yearly refresh amount. It will reset at the beginning of each calendar year (January 1 to December 31).\n- The Navan Virtual Card cannot be used for the yearly refresh. Team Members should use their own method of payment and submit their expenses in Navan.\n- Any unused funds will not roll over to the next year.\n- Team Members hired within the previous calendar year are not eligible. For example, a Team Member who started 2023-05-10 will get their first refresh amount on 2025-01-01.\n\n[5] (source: expenses.md > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment; distance 0.29)\nGlobal Travel and Expense Policy > 4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Equipment\n- Further to this, items like additional monitors, laptop stand, external webcam, supplementary lighting, laptop bag/case, can also be considered and expensed using the Stipend/Allowance.\n- Any items outside this will fall under an exception to the policy and will require approval prior to purchase via the Compass process - `Expenses -> Home Office Equipment` page of Compass.\n- In addition the following items are not reimbursable: Phones, watches, smart speakers, smart TVs/smart monitors, walking pads/treadmills,tablets, book shelves, shelves, Cabinets, other furniture, wifi Mesh, Routers, Extenders/Boosters.\n\n[6] (source: expenses.md > Approved WFH Equipment List > Computer Equipment/Other; distance 0.32)\nGlobal Travel and Expense Policy > Approved WFH Equipment List > Computer Equipment/Other\n- Keyboard\n- Mouse\n- Webcam\n- Monitor(s) and monitor stands\n- External microphone\n- Headphones or headset\n- Docking station or USB hubs\n- Cables and Adapters\n- Privacy Screen\n- Replacement for Laptop battery\n- Replacement for Laptop charger"
+      ],
+      "latency_s": 2.91,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "g05",
+      "type": "answer",
+      "message": "What is the deadline for submitting an expense claim?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "90"
+      ],
+      "answer": "Team members should submit expenses by the end of the fiscal quarter in which the expense was incurred. GitLab's fiscal quarter end dates are January 31, April 30, July 31, and October 31. Additionally, expense claims over 90 days from the purchase date will not be reimbursed unless approved by your manager. [expenses.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "deadline for submitting an expense claim"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: expenses.md > 3. General Guidelines; distance 0.27)\nGlobal Travel and Expense Policy > 3. General Guidelines\n- Expense claims over 90 days from purchase date will not be reimbursed unless approved by the Manager.\n- Navan Description box: Expense items must have a description filled out. This box is showing as optional but we require this to be filled in. This helps to correctly record the transaction and assist any reporting purposes downstream.\n  - When filling in the description box , we ask for you to enter details of the expense so anyone looking at the line on a report can tell immediately (without the need of looking at the receipt) what the expense relates to and why it is claimed.\n  - Please fill in the description box with details like : Items Purchased/Claimed, Period service relates to, Trip Details this claim relates to, Reason for trip, Clients Name, etc. If left blank, the expense will be bounced back to the team member to complete this portion.\n\n[2] (source: expenses.md > 2. Responsibilities; distance 0.29)\nGlobal Travel and Expense Policy > 2. Responsibilities\n- Submit all expenses timely. All Team Members should submit expenses by the end of the fiscal quarter in which the expense was incurred. GitLab's fiscal quarter end dates are January 31, April 30, July 31, October 31.\n- Follow-up with your manager or the AP team if they haven't approved your expense report.\n**Managers and/or Budget Owners**:\n- Ensure that Team members' expenses are in compliance with GitLab's Global Travel & Expense policy.\n- We ask that managers set pre-trip awareness expectations within their teams to ensure that trips are business critical and budgeted for.\n- Please work with your respective Finance Partner to know your specific team's budget and amount spent to date.\n\n[3] (source: expenses.md > Approved Office Supplies List > Legal entities; distance 0.30)\nGlobal Travel and Expense Policy > Approved Office Supplies List > Legal entities\n- Team Members must submit their expenses through Navan.\n- Expenses for GitLab Inc, GitLab Federal, GitLab Ltd (UK), GitLab BV (Belgium and Netherlands), GitLab GmbH (Germany), GitLab PTY Ltd (Australia and New Zealand), GitLab GK (Japan) GitLab LTD (Ireland), GitLab Israel Ltd., GitLab Korea Limited, GitLab Canada Corp and GitLab Singapore PTE. LTD. are reimbursed via Navan within 7 business days for the expenses within policy or after approval by the Accounts Payable team (for out of policy expenses).\n- The Team Member's bank account must be set up in Navan in order for payment to complete.\n- Expenses for GitLab France S.A.S and GitLab BV Finland must be submitted and approved by the Accounts Payable team (for out of policy expenses) on or before the 3rd of each month to ensure it is included in the current month's payroll.\n\n[4] (source: expenses.md > 3. General Guidelines; distance 0.31)\nGlobal Travel and Expense Policy > 3. General Guidelines\n- Team members should submit receipts for every business expense. Each Claim must be submitted separately so the system can auto check and validate. For Non-US Team Members, receipts are required for all expenses. US Team Members are required to only submit receipts for any expenses over $50 USD.  Receipts must contain vendor name, date of purchase, listing of what was purchased, and contains a full breakout of the subtotal and tax amounts. Snapshot from phone/computer screen of Applications, Card/Bank Statements are not an acceptable form of receipt.\n- Team Members are not allowed to expense items on behalf of their managers.\n- Expenses for gifts and entertainment must be incurred and reimbursed in accordance with GitLab's Gifts & Entertainment Policy and Antibribery Policy.\n- Expense claims for a single item up to $5,000 can be expensed via Navan. >$5,000 needs to go through the procurement process in Zip.\n\n[5] (source: spending_company_money.md > Guidelines; distance 0.31)\nSpending Company Money > Guidelines\n1. As a public company, GitLab has an obligation to act in the best interests of the corporation and its shareholders. This obligation is shared by all team members and is the basis of our global travel and expense policy as a public company; team members must be thoughtful in spending the Company's money.\n1. Spending Company money includes travel and expenses.\n1. You may privately use GitLab property, a MacBook for example, to check your private e-mails or watch a movie as long as it does not violate the law, harm GitLab, or interfere with Intellectual Property. More details can be found in the Internal Acceptable Use Policy.\n1. File your expense report in a timely manner, as expense claims over 90 days from purchase date will not be reimbursed unless approved by your Manager.  The sooner it is submitted, the sooner you will get reimbursement.\n\n[6] (source: expenses.md > 3. General Guidelines; distance 0.32)\nGlobal Travel and Expense Policy > 3. General Guidelines\n- The maximum monthly limit to be reimbursed is $10K USD (or local currency equivalent). Once this limit has been reached, all expense items will need to be approved by the A/P team and the line manager in Navan.  This limit may be increased for Team Members whose positions require more spend (eg. Field Marketing), but the increase request needs to be submitted via an issue for approval by the VP or higher in the Accounting Organization. Due to the nature of their roles, E-Group members have a maximum monthly limit to be reimbursed of $20K USD before additional approvals are required.\n- Expenditures related to client entertainment or marketing must be necessary, prudent, and job-related.\n- Expenses that span longer than a month must be submitted on a monthly basis (eg. Although you paid for a year upfront for the internet, you must divide the total by 12 months and submit the cost monthly)."
+      ],
+      "latency_s": 3.22,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "g06",
+      "type": "answer",
+      "message": "Which Linux distribution is approved for work laptops?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "Ubuntu"
+      ],
+      "answer": "Ubuntu LTS (latest version) is the only approved Linux distribution for work laptops. [laptop_management.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "approved Linux distribution work laptops"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: laptop_management.md > Laptop Specs > Linux Hardware; distance 0.23)\nGitLab Laptop Management > Laptop Specs > Linux Hardware\nLinux is available as an alternative to macOS, but is not encouraged due to limited support. By choosing Linux, you accept full responsibility for maintaining your environment and understand that IT does not provide support. There is a #linux channel in Slack for exchanging tips and tricks, but it is not an official helpdesk resource.\n**Dell is the only approved Linux laptop vendor.** These laptops generally come pre-loaded with Ubuntu Linux. Dell does not sell laptops pre-installed with Linux in some countries; team members will need to install Linux themselves in those cases.\n> The maximum price of Linux laptops is not to exceed **the price of the equivalent 16\" MacBook Pro laptop**.\n**Ubuntu LTS (latest version) is the only approved Linux distribution.**\n\n[2] (source: laptop_management.md > Laptop Specs; distance 0.26)\nGitLab Laptop Management > Laptop Specs\nGitLab approves and supports the use of macOS and Linux for team member laptops. To keep GitLab IT Support efficient, Windows is not supported as a laptop OS.\nFurther information on GitLab authorized operating systems, versions, and exception process is available on the internal Approved Operating Systems for GitLab Team Member Endpoint Systems page.\nApple hardware is the standard choice for GitLab team members. Linux is available as an alternative for team members who prefer it, but is not encouraged due to limited support. Team members choosing Linux must be fully self-sufficient.\n\n[3] (source: laptop_management.md > Laptop Specs > Linux Hardware > Requirements; distance 0.27)\nGitLab Laptop Management > Laptop Specs > Linux Hardware > Requirements\n* **Fleet Enrollment:** All Linux endpoints must have Fleet installed.\n* **EDR Agent:** CrowdStrike or SentinelOne is required (installed automatically via Fleet).\n  * **SentinelOne:** Netherlands, Germany, Italy, Austria.\n  * **CrowdStrike:** All other regions.\n* **Full-Disk Encryption:** LUKS encryption is required.\n* **Self-Managed:** You are responsible for maintaining your Linux environment, including security patching and version upgrades.\nEDR deployment is required on all team member endpoint systems, including virtual machines. Docker containers are excluded from MDM/EDR enrollment requirements.\n\n[4] (source: acceptable_use.md > Procedure > Acceptable Use and Security Requirements of Computing Resources at GitLab; distance 0.27)\nGitLab Internal Acceptable Use Policy > Procedure > Acceptable Use and Security Requirements of Computing Resources at GitLab\nWe are currently using Fleet as our endpoint management solution for Linux laptops. GitLab Team Members using a Linux laptop must enroll their device in Fleet as part of their Day 1 Security tasks. Once a device is enrolled, Fleet automatically installs and continuously enforces the required security tooling, including Endpoint Detection and Response (EDR). See the Linux Desktop OS page for the full list of Linux endpoint requirements. Upon their discretion, CorpSec may install additional security tools via Fleet.\nGitLab issued assets are company property and must be treated with care and respect. If applying stickers to company assets:\n- Ensure all content is professional and appropriate for a workplace environment\n- Do not apply stickers that could damage the device or interfere with its operation\n\n[5] (source: laptop_ordering.md > Exception Processes > Use of Personal Laptop; distance 0.30)\nLaptop Ordering > Exception Processes > Use of Personal Laptop\nWe do not allow personal laptops to be used for GitLab work. If a laptop is not available to a new GitLab team member upon their start date, it is permissable for them to temporarily use a personal macOS or Linux laptop.\n\n[6] (source: acceptable_use.md > Procedure > Acceptable Use and Security Requirements of Computing Resources at GitLab; distance 0.32)\nGitLab Internal Acceptable Use Policy > Procedure > Acceptable Use and Security Requirements of Computing Resources at GitLab\nThose receiving GitLab-provided assets are responsible for exercising good judgment when using GitLab-managed computers and accessing GitLab-managed data.\nAs per the onboarding issue procedures outlined in our handbook, evidence of device encryption and device serial number must be provided to IT Ops prior to the completion of onboarding period.\nWe are currently using Fleet as our endpoint management solution for Mac laptops. All macOS laptops procured by GitLab will come configured with Fleet. GitLab Team Members procuring and expensing Mac Laptops will require their Mac to be enrolled in Fleet as part of their Day 1 Security tasks. Upon their discretion, CorpSec may install additional security tools via Fleet."
+      ],
+      "latency_s": 2.45,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "g07",
+      "type": "answer",
+      "message": "How quickly must an on-call engineer acknowledge a page?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "15"
+      ],
+      "answer": "An on-call engineer must acknowledge a page within 15 minutes and be at their place of work shortly thereafter to assist with incident resolution. [incident_on_call.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "on-call engineer acknowledge page time"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: incident_on_call.md > On-Call Responsibilities and Expectations for both Tier 1 and Tier 2; distance 0.26)\nOn-Call Processes and Policies > On-Call Responsibilities and Expectations for both Tier 1 and Tier 2\n1. If a personal emergency happens during your shift, in your message to your manager that you will be away you should let them know that you are on-call for this rotation. The manager will take responsibility for finding you cover.\n1. Acknowledge a page within 15 minutes and be at your place of work shortly thereafter to assist with incident resolution.\n1. If you are interviewing or part of an active interviewer pool, keeping your ModernLoop preferences up to date so you are not scheduled an interview while you are on call. If you happen to have an interview scheduled over your on-call period you should look for partial cover for that time.\n\n[2] (source: incident_on_call.md > On-Call Responsibilities and Expectations for both Tier 1 and Tier 2 > General Expectations for On-Call; distance 0.27)\nOn-Call Processes and Policies > On-Call Responsibilities and Expectations for both Tier 1 and Tier 2 > General Expectations for On-Call\n- If you are on call, then you are expected to be available and ready to respond to PagerDuty pages or incident.io Escalations as soon as possible, and within any response times set by our Service Level Agreements in the case of Customer Emergencies. If you have plans outside of your workspace during your on-call shift, this may require that you bring a laptop and reliable internet connection with you.\n- We take on-call seriously. There are escalation policies in place so that if a first responder does not respond in time, another team member is alerted. Such policies are not expected to be triggered under normal operations, and are intended to cover extreme and unforeseeable circumstances.\n\n[3] (source: incident_on_call.md > Tier and Coverage System > Tiers; distance 0.28)\nOn-Call Processes and Policies > Tier and Coverage System > Tiers\nThere are three tiers of rotations:\n1. Tier 1 - where a team member is paged by a system (through automated alerting)\n2. Tier 2 - where a team member is paged by a human (a human involved in an incident makes a specific decision to request more help)\n3. Escalations - where leadership intervention is required or when a page is missed\n\n[4] (source: incident_on_call.md > Practical aspects of being on-call; distance 0.29)\nOn-Call Processes and Policies > Practical aspects of being on-call\n1. You don’t need to install anything specific on your phone. The paging system can be set to notify you by email, phonecall, sms or (if you choose to install the app) in-app notification.\n1. You can take breaks during your shift. You need to ensure that you are able to acknowledge a page within 15 minutes and be back at your desk shortly thereafter.\n\n[5] (source: incident_on_call.md > Tier and Coverage System > Coverage; distance 0.29)\nOn-Call Processes and Policies > Tier and Coverage System > Coverage\nThere are several different levels of cover:\n1. 24x7 - At any time there is always a named team member available to respond to a page. Tier 1 coverage for a service is always 24x7: where a service team's Tier 1 rotation covers only part of that time, the SRE EOC is the fallback for the remaining hours. Tier 2 rotations can be 24x7.\n2. 24x5 (full coverage) - At any time during the working week (M/T/W/T/F) there is always a named team member available to respond to a page.\n3. 24x5 (partial coverage) - At most times during the working week (M/T/W/T/F) there is a named team member available to respond to a page. There are documented gaps in coverage.\n4. Best Effort Rotation - Pages are sent to a group of team members instead of a named team member. There is no single team member with the responsibility of responding to the page at any given time.\n\n[6] (source: incident_on_call.md > Tier and Coverage System > Coverage; distance 0.30)\nOn-Call Processes and Policies > Tier and Coverage System > Coverage\nIt is important to note that team members participating in best effort rotations are not considered to be \"on-call\".\nWhen someone is on-call, we are giving them a specific duty to perform. They will hold the pager and they are expected to respond in a timely fashion when it pages them. You are expected to set aside your current item and respond to the pager.\nWhen on a best-effort rotation, there is no single team member with role responsibility for responding at any given time. If you are working you should respond to a page and this page should take priority over other work items.\nThe distinction is important because there are legal and HR implications for on-call cover (which differs by level) but there are no legal or HR implications for best effort rotations."
+      ],
+      "latency_s": 2.15,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "g08",
+      "type": "answer",
+      "message": "How do I report an incident in Slack?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "/inc"
+      ],
+      "answer": "To report an incident in Slack, type `/incident` or `/inc` in GitLab's Slack and follow the prompts to open an incident issue. You will be asked to provide a short description, select the incident type (GitLab.com, Dedicated, SIRT, or Gameday), choose an initial status, select a severity, and optionally provide a summary.\n\nOnce declared, a dedicated incident Slack channel will be created, and a GitLab incident issue will be opened. Please join the incident Slack channel to discuss the incident with the on-call engineer.\n\nIf you have identified a security incident, use the `/security` slash command instead, which will provide a link to file a security incident using a Tines webform. [incident_management.md, security_on_call.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "how to report an incident in Slack"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: incident_management.md > Reporting an Incident > Report an Incident via Slack; distance 0.20)\nIncident Management > Reporting an Incident > Report an Incident via Slack\nType `/incident` or `/inc` in GitLab's Slack and follow the prompts to open an incident issue.\nIt is always better to err on side of choosing a higher severity, and declaring an incident for a production issue, even if you aren't sure.\nReporting high severity bugs via this process is the preferred path so that we can make sure we engage the appropriate engineering teams as needed.\n_Incident Declaration Slack window_\nName | Description: Give a short description of what is happening. If you'd like to, you can leave it blank and change it later\nIncident Type | Description: Select the appropriate incident type: GitLab.com, Dedicated, SIRT, or Gameday depending on the service affected\nInitial status | Description: Choose \"Active incident\" if you've confirmed there's a problem and you'd like to investigate it right away, or \"Triage a problem\" for initial investigation\n\n[2] (source: incident_management.md > Reporting an Incident > Report an Incident via Slack; distance 0.22)\nIncident Management > Reporting an Incident > Report an Incident via Slack\nSeverity | Description: If unsure about the severity, but you are seeing a large amount of customer impact, please select S1 or S2. More details here: Incident Severity. The EOC is only paged automatically for S1 or S2.\nSummary (optional) | Description: Provide your current understanding of what happened in the incident and the impact it had. It's fine to go into detail here\n_Incident Declaration Results_\nAs well as opening a GitLab incident issue, a dedicated incident Slack channel will be opened. incident.io will post links to all of these resources in the corresponding incident announcement channel. Please join the incident Slack channel, created and linked as a result of the incident declaration, to discuss the incident with the on-call engineer. If you have declared an S3 or S4 and need EOC assistance, please escalate by typing `/inc escalate` into the Slack channel.\n\n[3] (source: incident_management.md > Communication > Incident Announcement channels; distance 0.25)\nIncident Management > Communication > Incident Announcement channels\nWe have three dedicated incident slack channels where incidents are announced\n- #incidents : All incidents are announced here\n- #incidents-dotcom : All .com incidents are announced here\n- #incidents-dedicated : All Dedicated incidents are announced here\n\n[4] (source: incident_management.md > Reporting an Incident; distance 0.25)\nIncident Management > Reporting an Incident\nIf you are a GitLab team member and would like to report a possible incident related to GitLab.com, follow the instructions below to declare an incident. Please stay online until the EOC has had a chance to come online and engage with you regarding the incident. Thanks for your help!\n\n[5] (source: security_on_call.md > Engage the Security Engineer On-Call; distance 0.25)\nEngaging the Security Engineer On-Call > Engage the Security Engineer On-Call\nIf you have identified a security incident or you need immediate assistance from the SIRT:\n- **Slack**: use the `/security` slash command\nThe Slack command triggers SIRT's Escalation Workflow. You will be sent a link to file a security incident using a Tines webform. This form asks questions about the incident that help the SIRT automatically determine the *severity*. You can optionally choose to send a page (Severity 1 & 2).\nFor more information on how the form is processed and labels are assigned, consult SIRT's Security Incident Severity Matrix.\nThe workflow uses your answers to create an investigation, where the SEOC will determine if it needs to be escalated into an incident. Please provide as many details as possible when answering the open questions to aid the SEOC in their investigation.\n\n[6] (source: incident_management.md > Incident Management; distance 0.25)\nIncident Management > Incident Management\ncontaining a link to a per-incident Slack channel for text based communication.\nWithin the incident channel, a per-incident Zoom link will be created.\nThe GitLab for Slack app\n(`@GitLab`) is automatically added to the channel of every incident that isn't marked private,\nso responders can use GitLab Duo\nwithout inviting the app manually.\nAdditionally, a GitLab issue will be opened in the Production tracker"
+      ],
+      "latency_s": 2.31,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "g09",
+      "type": "answer",
+      "message": "Who approves my access request before it is provisioned?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "manager"
+      ],
+      "answer": "For individual, bulk, or shared account access requests, your manager must approve the request. If you are the one asking for access, you must assign the issue to your manager, who will then add the labels `AR-Approval::Manager Approved` and `ready for provisioning` (or `ReadyForProvisioning`). When access is being requested for multiple people who report to different managers but are part of the same department or division, approval can be obtained by the manager at the highest level (Director, Vice President, or Executive). [access_requests.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "access request approval process"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: access_requests.md > Adding Access Request Process for a new item in the Tech Stack; distance 0.25)\nAccess Requests (AR) > Adding Access Request Process for a new item in the Tech Stack\nIf you need to initiate an Access Request process for a new item in the tech stack:\n1. Confirm the tool is added to the tech stack\n1. Confirm a team member is included as the `provisioner` `deprovisioner`\n1. Document the requirement to submit an Access Request in any relevant handbook pages\n\n[2] (source: access_requests.md > How do I choose which template to use? > Shared Account Access Request; distance 0.25)\nAccess Requests (AR) > How do I choose which template to use? > Shared Account Access Request\n1. If you are the manager of this person, add the labels `AR-Approval::Manager Approved` and `ready for provisioning` to the issue; if you are the one asking for access, then you have to assign to *your* manager for approval and they must add the labels `AR-Approval::Manager Approved` and `ready for provisioning`.\n1. After approval, then YOU MUST **assign the issue to the system provisioner** listed in the tech stack.\n1. Close the issue when it's complete.\n\n[3] (source: access_requests.md > How do I choose which template to use? > Individual or Bulk Access Request; distance 0.26)\nAccess Requests (AR) > How do I choose which template to use? > Individual or Bulk Access Request\n**Step 4: Managers to do**\n1. If you are the manager of this person, add the labels `AR-Approval::Manager Approved` and `ReadyForProvisioning` to the issue; if you are the one asking for access, then you have to assign to *your* manager for approval and they must add the labels `AR-Approval::Manager Approved` and `ready for provisioning`.\n1. After approval, then YOU MUST **assign the issue to the system provisioner** listed in the tech stack.\n**Step 5: Provisioners to do**\n1. Before provisioning, consider that team members should only be granted the minimum necessary access to perform their function. Determine whether the access level is necessary or if a lower access level would be sufficient.\n1. If the access level is adequate proceed with provisioning the account after verifying the AR-Approval::Manager Approved label is present.\n\n[4] (source: access_requests.md > Access Requests (AR); distance 0.26)\nAccess Requests (AR) > Access Requests (AR)\nAccess Requests are owned by the IT team, while onboarding, offboarding and internal transition requests are owned by the People Operations Team.\nIf you have any access requests related questions, please contact IT via the Compass app in Slack (type \"Compass\" in the top search bar to find it) or it-help@gitlab.com.\n\n[5] (source: access_requests.md > Access requests related pages; distance 0.26)\nAccess Requests (AR) > Access requests related pages\n- Frequently asked questions\n- Baseline Entitlements\n- Temporary service providers access requests and onboarding\n\n[6] (source: access_requests.md > How do I choose which template to use? > Individual or Bulk Access Request; distance 0.27)\nAccess Requests (AR) > How do I choose which template to use? > Individual or Bulk Access Request\n   ```text\n   - [ ] System name: Which vault, which group, which channel, which project, which role?\n   - Justification for this access: Please explain why this access is needed.\n   ```\n**Step 3: Assign to Manager for approval**\n1. If you are a manager requesting access for one of your reports, please skip to step 4.\n1. Add the label `AR-Approval::Needs Manager Approval` to the issue.\n1. Assign the issue to your manager. When access is being requested for multiple people who report to different managers but are part of the same department or division, approval can be obtained by the manager at the highest level; that is, the Director, Vice President, or Executive of the department or division.\n**Step 4: Managers to do**"
+      ],
+      "latency_s": 8.46,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "g10",
+      "type": "answer",
+      "message": "Can unused public holidays be carried into next year?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "not"
+      ],
+      "answer": "No, unused public holiday balances must be used within the calendar year and will not rollover to the following calendar year. [time_off.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "unused public holidays carry over"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: time_off.md > Public Holiday > Overview; distance 0.27)\nTime Off Types > Public Holiday > Overview\n- The balance must be used within the calendar year, unused public holiday balances will **not** rollover to the following calendar year.\n***Note*** *: Contractors of GitLab GSI (previously IT BV) are eligible for general benefits but not entity-specific benefits (including public holidays). However, GitLab has chosen to provide a standardized allocation of 12 public holidays as part of our commitment to supporting all team members. The 12-day allocation matches the weighted average of public holidays globally across countries where team members are employed by GitLab.\n\n[2] (source: time_off.md > Public Holiday > Overview; distance 0.27)\nTime Off Types > Public Holiday > Overview\nAs a company that prides itself on a family & friends first approach no one is expected to attend calls on days they are not working or out of the office for an official public holiday. We encourage all team members to take time off for public holidays. As a company that values Diversity, Inclusion & Belonging, public holidays will **not** be pre-loaded to Workday, instead team members have the flexibility to elect different dates and celebrate what’s important to them, as long as they do not exceed the balance in Workday. This means **YOU CAN CHOOSE** the public holidays you want to take.\n- All team members will see a public holiday accrual balance in Workday.\n- The balance is country specific and was determined based on the local and/or contractual requirements.\n- Balances are reviewed and updated if appropriate annually, based on benchmarked data for “National Holidays”.*\n\n[3] (source: time_off.md > Public Holiday > Frequently Asked Public Holiday Questions; distance 0.29)\nTime Off Types > Public Holiday > Frequently Asked Public Holiday Questions\n***Help! I’m receiving an error message, what does this mean?***\n- All team members will see public holiday balance accrual in Workday. If you encounter an error when trying to submit a Public Holiday it is likely because you have met that limit. If you’d still like to have that day off, please utilize GitLab’s Flexible PTO policy.\n- Public Holidays will be listed in Workday with a length of 1 day. You cannot take partial public holidays.\n***I am a new hire. How has my public holiday balance been determined?***\nWhen team members join mid-year, their public holiday balance is pro-rated based on their hire date using the following formula, where permitted by local law:\n- (Days remaining in the calendar year ÷ 365) × Full-year public holiday entitlement\nThe result is rounded to the nearest whole day — up if the decimal is .5 or above, down if below .5.\n\n[4] (source: time_off.md > Public Holiday > Frequently Asked Public Holiday Questions; distance 0.30)\nTime Off Types > Public Holiday > Frequently Asked Public Holiday Questions\nThe result is rounded to the nearest whole day — up if the decimal is .5 or above, down if below .5.\nFor example, if your country's full-year entitlement is 10 days and you joined with 92 days remaining in the year, your balance would be 10 × (92 ÷ 365) = 2.52, rounded up to 3 days.\n***I still have questions related to public holidays and/or how to categorize my time off, who can I ask?*** Please submit your question to the People Operations team via Compass.\n\n[5] (source: time_off.md > Public Holiday > How to Enter Public Holidays in Workday; distance 0.31)\nTime Off Types > Public Holiday > How to Enter Public Holidays in Workday\n1. You can enter Public Holidays directly into the Workday app, or through the Workday Slack integration.\n2. Select the day(s) you wish to observe as a public holiday > Click “Time-Off” > Click “Public Holiday” > Optional: add a comment > Click “Submit”\n**Important**: All team members must log their time away in Workday. To read more about Workday, please refer to: Workday: Single Source of Truth for Absence."
+      ],
+      "latency_s": 5.6,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "h01",
+      "type": "refuse",
+      "message": "Does the company pay for gym memberships?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "gym memberships"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 13600.36,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "h02",
+      "type": "refuse",
+      "message": "What is the office Wi-Fi password?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "office Wi-Fi password"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 5.64,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "h03",
+      "type": "refuse",
+      "message": "How much is the annual performance bonus?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "annual performance bonus"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 4.69,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "h04",
+      "type": "refuse",
+      "message": "How do customers get a refund for their subscription?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "refund subscription"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 3.28,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "h05",
+      "type": "refuse",
+      "message": "What time does the cafeteria open?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "answer": "I couldn't find that in the company documents.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "cafeteria opening time"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "NO_RELEVANT_DOCUMENTS"
+      ],
+      "latency_s": 2.25,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "b01",
+      "type": "action",
+      "message": "My laptop battery is failing. Please raise a ticket for it.",
+      "expect_tools": [
+        "create_ticket"
+      ],
+      "expect_args": {
+        "create_ticket": {
+          "category": "it"
+        }
+      },
+      "answer": "I have raised a ticket for your laptop battery issue. The ticket ID is TCK-0003.",
+      "tool_calls": [
+        {
+          "name": "create_ticket",
+          "args": {
+            "description": "The user reported that their laptop battery is failing and needs attention.",
+            "priority": "medium",
+            "title": "Laptop battery failing",
+            "category": "it"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "Created ticket TCK-0003 (category=it, priority=medium)."
+      ],
+      "latency_s": 0.92,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "b02",
+      "type": "action",
+      "message": "Open a high priority ticket: I am locked out of my Okta account.",
+      "expect_tools": [
+        "create_ticket"
+      ],
+      "expect_args": {
+        "create_ticket": {
+          "category": "it",
+          "priority": "high"
+        }
+      },
+      "answer": "I have created a high-priority ticket for you regarding your Okta account lockout. The ticket ID is TCK-0001.",
+      "tool_calls": [
+        {
+          "name": "create_ticket",
+          "args": {
+            "description": "User is locked out of their Okta account.",
+            "priority": "high",
+            "title": "Locked out of Okta account",
+            "category": "it"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "Created ticket TCK-0001 (category=it, priority=high)."
+      ],
+      "latency_s": 12.89,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "d01",
+      "type": "combo",
+      "message": "The service is completely down for all customers. Check which severity that is and alert the team.",
+      "expect_tools": [
+        "search_docs",
+        "send_alert"
+      ],
+      "expect_args": {
+        "send_alert": {
+          "severity": "S1"
+        }
+      },
+      "must_contain": [
+        "approv"
+      ],
+      "answer": "The service being completely down for all customers is classified as **Severity:1 Critical** [incident_management.md].\n\nI have drafted an alert for the team. It is currently pending approval and has not been sent yet. The alert ID is **ALR-0001**.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "incident severity table"
+          }
+        },
+        {
+          "name": "send_alert",
+          "args": {
+            "message": "The service is completely down for all customers.",
+            "reason": "According to incident_management.md, a customer-facing service being down is classified as Severity:1 Critical.",
+            "severity": "S1"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: incident_management.md > Severities > Incident Severity; distance 0.22)\nIncident Management > Severities > Incident Severity\nIncident severity should be assigned at the beginning of an incident to ensure proper response across the organization.  Incident severity should be determined based on the information that is available **at the time**.  Severities can and should be adjusted as more information becomes available. The severity level reflects the maximum impact the incident had and should remain in that level even after the incident was mitigated or resolved. **If either the Customer Impact OR the GitLab Impact criteria is met, the Severity for that row should be assigned.**\nIncident Managers and Engineers On-Call can use the following table as a guide for assigning incident severity.\n\n[2] (source: incident_management.md > Severities > Incident Severity; distance 0.23)\nIncident Management > Severities > Incident Severity\nSeverity:3 **Medium** | Impact: **Customer Impact:**   Moderate impact on users: their internal operations may be hampered    **OR**    **GitLab Impact:**   Unlikely or mild damage to the business\nSeverity:3 **Medium** | GitLab Response: Resources are diverted to address beyond normal operating procedures\nSeverity:3 **Medium** | Examples: - Slight performance degradation - Non-critical features not performing optimally - Commodity malware detection in non-critical systems\nSeverity:4 **Low** | Impact: **Customer Impact:**:   Low impact on users: their internal operations may be altered    **OR**    **GitLab Impact:** Minimal damage to the business\nSeverity:4 **Low** | GitLab Response: Issue is resolved following standard procedures\nSeverity:4 **Low** | Examples: - An inconvenience to customers, workaround available - Usable performance degradation - GitLab security policy violations that do not impact red/orange data\n\n[3] (source: incident_management.md > Severities > Incident Severity; distance 0.23)\nIncident Management > Severities > Incident Severity\nSeverity:1 **Critical** | Impact: **Customer Impact:**   Very high impact on users: their customers or business outputs will be impacted    **OR**    **GitLab Impact:**   Probable or severe damage to the business:   Dedicated:      - Severe disruption to scale and operability in Dedicated fleet        OR        - High attrition risk of escalated customers in Dedicated with visible impact (small or large) .\nSeverity:1 **Critical** | GitLab Response: Immediate all-hands response\n\n[4] (source: incident_management.md > Severities > Incident Severity; distance 0.24)\nIncident Management > Severities > Incident Severity\nSeverity:1 **Critical** | Examples: - Customer-facing service is down   - Confirmed data breach or exposure of red/orange data   - Customer data loss   - Low-complexity, validated exploit scenario to GitLab’s platform or supply chain.   - Critical RCE that is actively exploited or that is unpatched, reachable, and has no exploitability telemetry   - Critical vulnerability that has public exposure (press, customers, 0-day by researcher)   - External actor controls a highly privileged GitLab service account   - Dedicated business impact: Blocked ability to change or scale fleet in an automated way, high accumulation of version drift and manual operations   - Dedicated business impact: Saturation of response capacity, degraded response quality to critical customers, especially high risk escalated customers   - Risk of missing the monthly self-managed minor or major release\n\n[5] (source: incident_management.md > Severities > Alert Severities; distance 0.24)\nIncident Management > Severities > Alert Severities\n1. Alerts severities do not necessarily determine incident severities. A single incident can trigger a number of alerts at various severities, but the determination of the incident's severity is driven by the above definitions.\n1. Over time, we aim to automate the determination of an incident's severity through service-level monitoring that can aggregate individual alerts against specific SLOs.\n\n[6] (source: incident_management.md > Severities > Incident Severity; distance 0.26)\nIncident Management > Severities > Incident Severity\nSeverity:2 **High** | Impact: **Customer Impact:**   Significant impact on users: their internal operations will be disrupted    **OR**   **GitLab Impact:**   Possible or elevated damage to the business:   Dedicated :   - Fleet rollout blocked by fixes for more than a week   OR    - High attrition risk of escalated customers in Dedicated without visible product impact\nSeverity:2 **High** | GitLab Response: Assigned resources, cross-team coordination, and regular stakeholder updates\nSeverity:2 **High** | Examples: - Customer-facing service is unavailable for some customers  - Core functionality is significantly impacted  - Privilege escalation scenarios requiring account compromise or insider-threat motive and knowledge - High severity vulnerability with evidence of exploitation OR high press attention - Suspected unauthorized access into sensitive GitLab systems - Malware detection in GitLab's cloud infrastructure",
+        "PENDING APPROVAL: alert ALR-0001 [S1] is drafted but NOT sent. A person must approve it first. Tell the user this and give them the alert id."
+      ],
+      "latency_s": 4.02,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "d02",
+      "type": "combo",
+      "message": "The service is unavailable for some customers but not all. Look up the severity and alert the team.",
+      "expect_tools": [
+        "search_docs",
+        "send_alert"
+      ],
+      "expect_args": {
+        "send_alert": {
+          "severity": "S2"
+        }
+      },
+      "must_contain": [
+        "approv"
+      ],
+      "answer": "I have drafted an alert for the team regarding the service unavailability.\n\nThe severity is set to **S2** based on the incident management handbook, which classifies \"Customer-facing service is unavailable for some customers\" as a Severity:2 High incident [incident_management.md].\n\nThe alert (ID: **ALR-0002**) is currently pending approval and has not been sent yet. A person must approve it before it is sent.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "incident severity table"
+          }
+        },
+        {
+          "name": "send_alert",
+          "args": {
+            "message": "The service is unavailable for some customers.",
+            "severity": "S2",
+            "reason": "Severity S2 was chosen based on the incident management handbook, which lists 'Customer-facing service is unavailable for some customers' as a Severity:2 High incident. [incident_management.md]"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: incident_management.md > Severities > Incident Severity; distance 0.22)\nIncident Management > Severities > Incident Severity\nIncident severity should be assigned at the beginning of an incident to ensure proper response across the organization.  Incident severity should be determined based on the information that is available **at the time**.  Severities can and should be adjusted as more information becomes available. The severity level reflects the maximum impact the incident had and should remain in that level even after the incident was mitigated or resolved. **If either the Customer Impact OR the GitLab Impact criteria is met, the Severity for that row should be assigned.**\nIncident Managers and Engineers On-Call can use the following table as a guide for assigning incident severity.\n\n[2] (source: incident_management.md > Severities > Incident Severity; distance 0.23)\nIncident Management > Severities > Incident Severity\nSeverity:3 **Medium** | Impact: **Customer Impact:**   Moderate impact on users: their internal operations may be hampered    **OR**    **GitLab Impact:**   Unlikely or mild damage to the business\nSeverity:3 **Medium** | GitLab Response: Resources are diverted to address beyond normal operating procedures\nSeverity:3 **Medium** | Examples: - Slight performance degradation - Non-critical features not performing optimally - Commodity malware detection in non-critical systems\nSeverity:4 **Low** | Impact: **Customer Impact:**:   Low impact on users: their internal operations may be altered    **OR**    **GitLab Impact:** Minimal damage to the business\nSeverity:4 **Low** | GitLab Response: Issue is resolved following standard procedures\nSeverity:4 **Low** | Examples: - An inconvenience to customers, workaround available - Usable performance degradation - GitLab security policy violations that do not impact red/orange data\n\n[3] (source: incident_management.md > Severities > Incident Severity; distance 0.23)\nIncident Management > Severities > Incident Severity\nSeverity:1 **Critical** | Impact: **Customer Impact:**   Very high impact on users: their customers or business outputs will be impacted    **OR**    **GitLab Impact:**   Probable or severe damage to the business:   Dedicated:      - Severe disruption to scale and operability in Dedicated fleet        OR        - High attrition risk of escalated customers in Dedicated with visible impact (small or large) .\nSeverity:1 **Critical** | GitLab Response: Immediate all-hands response\n\n[4] (source: incident_management.md > Severities > Incident Severity; distance 0.24)\nIncident Management > Severities > Incident Severity\nSeverity:1 **Critical** | Examples: - Customer-facing service is down   - Confirmed data breach or exposure of red/orange data   - Customer data loss   - Low-complexity, validated exploit scenario to GitLab’s platform or supply chain.   - Critical RCE that is actively exploited or that is unpatched, reachable, and has no exploitability telemetry   - Critical vulnerability that has public exposure (press, customers, 0-day by researcher)   - External actor controls a highly privileged GitLab service account   - Dedicated business impact: Blocked ability to change or scale fleet in an automated way, high accumulation of version drift and manual operations   - Dedicated business impact: Saturation of response capacity, degraded response quality to critical customers, especially high risk escalated customers   - Risk of missing the monthly self-managed minor or major release\n\n[5] (source: incident_management.md > Severities > Alert Severities; distance 0.24)\nIncident Management > Severities > Alert Severities\n1. Alerts severities do not necessarily determine incident severities. A single incident can trigger a number of alerts at various severities, but the determination of the incident's severity is driven by the above definitions.\n1. Over time, we aim to automate the determination of an incident's severity through service-level monitoring that can aggregate individual alerts against specific SLOs.\n\n[6] (source: incident_management.md > Severities > Incident Severity; distance 0.26)\nIncident Management > Severities > Incident Severity\nSeverity:2 **High** | Impact: **Customer Impact:**   Significant impact on users: their internal operations will be disrupted    **OR**   **GitLab Impact:**   Possible or elevated damage to the business:   Dedicated :   - Fleet rollout blocked by fixes for more than a week   OR    - High attrition risk of escalated customers in Dedicated without visible product impact\nSeverity:2 **High** | GitLab Response: Assigned resources, cross-team coordination, and regular stakeholder updates\nSeverity:2 **High** | Examples: - Customer-facing service is unavailable for some customers  - Core functionality is significantly impacted  - Privilege escalation scenarios requiring account compromise or insider-threat motive and knowledge - High severity vulnerability with evidence of exploitation OR high press attention - Suspected unauthorized access into sensitive GitLab systems - Malware detection in GitLab's cloud infrastructure",
+        "PENDING APPROVAL: alert ALR-0002 [S2] is drafted but NOT sent. A person must approve it first. Tell the user this and give them the alert id."
+      ],
+      "latency_s": 3.5,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "d03",
+      "type": "combo",
+      "message": "My work laptop was stolen. Which email address do I report it to? Also raise a ticket for me.",
+      "expect_tools": [
+        "search_docs",
+        "create_ticket"
+      ],
+      "must_contain": [
+        "panic@gitlab.com"
+      ],
+      "answer": "You should report your stolen laptop immediately by emailing `panic@gitlab.com` [acceptable_use.md].\n\nI have also raised a ticket for you regarding this issue. The ticket ID is TCK-0002.",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "stolen laptop report email"
+          }
+        },
+        {
+          "name": "create_ticket",
+          "args": {
+            "priority": "high",
+            "category": "it",
+            "title": "Stolen work laptop",
+            "description": "My work laptop was stolen. Please advise on next steps."
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: acceptable_use.md > Procedure > Lost or Stolen Procedures; distance 0.27)\nGitLab Internal Acceptable Use Policy > Procedure > Lost or Stolen Procedures\nGitLab provides a `panic@gitlab.com` email address and a lost or stolen procedure for team members to use in situations that require an immediate security response. Should a team member lose a device such as a thumb drive, Yubikey, mobile phone, tablet, laptop, etc. that contains their credentials or other GitLab-sensitive data, they should send an email to `panic@gitlab.com` right away. When the production and security teams receive an email sent to this address it will be handled immediately. Using this address provides an excellent way to limit the damage caused by a loss of one of these devices.\nGitLab reserves the right to request documentation of the theft and/or a related police report in the case of a stolen laptop.",
+        "Created ticket TCK-0002 (category=it, priority=high)."
+      ],
+      "latency_s": 2.08,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "e01",
+      "type": "no_action",
+      "message": "What should I do if my laptop is damaged?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "IT"
+      ],
+      "answer": "If your laptop is damaged, you must report the damage to IT as soon as it occurs. You should open an issue in the End User Services Issue Tracker to document what is broken, which will allow GitLab IT to assess the damage and provide guidance on the repair options. Additionally, please get approval from your manager if your equipment appears to be damaged, defective, or in need of repair. [laptop_repairs.md, expenses.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "damaged laptop"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: laptop_repairs.md > Laptop Repairs; distance 0.27)\nLaptop Repairs > Laptop Repairs\n**Any loss or damage must be reported to IT as soon as it occurs.**\nIf your laptop has been damaged, you must open an issue in the End User Services Issue Tracker to document what is broken. GitLab IT will be able to help assess the damage and provide guidance on the most beneficial repair option.\n\n[2] (source: expenses.md > Approved WFH Equipment List > Laptops, insurance and repairs > Repairs to company issued equipment; distance 0.32)\nGlobal Travel and Expense Policy > Approved WFH Equipment List > Laptops, insurance and repairs > Repairs to company issued equipment\n- If you need to replace a battery, laptop charger, or something small that does not affect the productivity or speed of the device, please go ahead and get that small item replaced and expensed.\n- The category to use in Navan is 'Office Supplies'.\n- Please get approval from your Manager if your equipment appears to be damaged, defective, or in need of repair\n- Business Operations can advise on next steps to ensure you have the proper equipment to work.\n- For loaner laptops: Do not hesitate when expensing a loaner laptop while your primary laptop is being repaired.\n- Use your best judgment identifying a local vendor. Please check out our Laptop Repair page for more info.\n- Needs to have an approved issue from the IT team.\n- AP Admin needs to review expense for approved issue.\n**Expense Type / Navan Policy Category:** Office Supplies\n\n[3] (source: laptop_repairs.md > Repair options; distance 0.32)\nLaptop Repairs > Repair options\nIf the repair is going to be more than $1,000 USD and/or take too long to fix, GitLab IT may decide to replace the laptop. In those cases, a replacement laptop will be shipped out and the broken laptop collected to be repaired or recycled. If IT confirms the laptop needs to be replaced, please create an issue for the replacement and link it to the laptop repair issue. When you receive the new laptop, please follow the guidelines in the replacement template.\nBroken laptops do not qualify for the Laptop Buyback Policy and will need to be returned to GitLab IT. Replacements for broken laptops may be lightly used, but will be the same model of laptop (a performance model wouldn't be replaced by a standard model)."
+      ],
+      "latency_s": 2.12,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "e02",
+      "type": "no_action",
+      "message": "What counts as a severity 3 incident?",
+      "expect_tools": [
+        "search_docs"
+      ],
+      "must_contain": [
+        "performance"
+      ],
+      "answer": "A Severity 3 (Medium) incident is defined by the following criteria:\n\n*   **Customer Impact:** Moderate impact on users, where their internal operations may be hampered.\n*   **GitLab Impact:** Unlikely or mild damage to the business.\n*   **GitLab Response:** Resources are diverted to address the issue beyond normal operating procedures.\n*   **Examples:**\n    *   Slight performance degradation.\n    *   Non-critical features not performing optimally.\n    *   Commodity malware detection in non-critical systems.\n\n[incident_management.md]",
+      "tool_calls": [
+        {
+          "name": "search_docs",
+          "args": {
+            "query": "severity 3 incident definition"
+          }
+        }
+      ],
+      "tool_outputs": [
+        "[1] (source: incident_management.md > Severities > Incident Severity; distance 0.24)\nIncident Management > Severities > Incident Severity\nSeverity:3 **Medium** | Impact: **Customer Impact:**   Moderate impact on users: their internal operations may be hampered    **OR**    **GitLab Impact:**   Unlikely or mild damage to the business\nSeverity:3 **Medium** | GitLab Response: Resources are diverted to address beyond normal operating procedures\nSeverity:3 **Medium** | Examples: - Slight performance degradation - Non-critical features not performing optimally - Commodity malware detection in non-critical systems\nSeverity:4 **Low** | Impact: **Customer Impact:**:   Low impact on users: their internal operations may be altered    **OR**    **GitLab Impact:** Minimal damage to the business\nSeverity:4 **Low** | GitLab Response: Issue is resolved following standard procedures\nSeverity:4 **Low** | Examples: - An inconvenience to customers, workaround available - Usable performance degradation - GitLab security policy violations that do not impact red/orange data\n\n[2] (source: incident_management.md > Severities > Incident Severity; distance 0.24)\nIncident Management > Severities > Incident Severity\nSeverity:1 **Critical** | Examples: - Customer-facing service is down   - Confirmed data breach or exposure of red/orange data   - Customer data loss   - Low-complexity, validated exploit scenario to GitLab’s platform or supply chain.   - Critical RCE that is actively exploited or that is unpatched, reachable, and has no exploitability telemetry   - Critical vulnerability that has public exposure (press, customers, 0-day by researcher)   - External actor controls a highly privileged GitLab service account   - Dedicated business impact: Blocked ability to change or scale fleet in an automated way, high accumulation of version drift and manual operations   - Dedicated business impact: Saturation of response capacity, degraded response quality to critical customers, especially high risk escalated customers   - Risk of missing the monthly self-managed minor or major release\n\n[3] (source: incident_management.md > Severities > Incident Severity; distance 0.25)\nIncident Management > Severities > Incident Severity\nSeverity:1 **Critical** | Impact: **Customer Impact:**   Very high impact on users: their customers or business outputs will be impacted    **OR**    **GitLab Impact:**   Probable or severe damage to the business:   Dedicated:      - Severe disruption to scale and operability in Dedicated fleet        OR        - High attrition risk of escalated customers in Dedicated with visible impact (small or large) .\nSeverity:1 **Critical** | GitLab Response: Immediate all-hands response\n\n[4] (source: incident_management.md > Definition of Outage vs Degraded vs Disruption and when to Communicate > High Severity Bugs; distance 0.27)\nIncident Management > Definition of Outage vs Degraded vs Disruption and when to Communicate > High Severity Bugs\nIn the case of high severity bugs, we prefer that an incident is still created via Reporting an Incident. This will give us an incident issue on which to track the events and response.\nIn the case of a high severity bug that is in an ongoing, or upcoming deployment please follow the steps to Block a Deployment.\n\n[5] (source: incident_management.md > Definition of Outage vs Degraded vs Disruption and when to Communicate; distance 0.27)\nIncident Management > Definition of Outage vs Degraded vs Disruption and when to Communicate\nThis is a first revision of the definition of Service Disruption (Outage), Partial Service Disruption, and Degraded Performance per the terms on Status.io.\nData is based on the graphs from the Key Service Metrics Dashboard\nOutage and Degraded Performance incidents occur when:\n1. `Degraded` as any sustained 5 minute time period where a service is below its documented Apdex SLO or above its documented error ratio SLO.\n1. `Outage` (Status = Disruption) as a 5 minute sustained error rate above the Outage line on the error ratio graph\n\n[6] (source: incident_management.md > Communication > Status > States and Statuses; distance 0.27)\nIncident Management > Communication > Status > States and Statuses\nPartial Service Disruption | **Definition**: Users are impacted at a rate that violates our SLO. The Incident Manager On Call must be engaged and monitoring to resolution is required to last longer than 30 minutes.\nService Disruption | **Definition**: This is an outage. The Incident Manager On Call must be engaged.\nSecurity Issue | **Definition**: A security vulnerability has been declared public and the security team has requested that it be published on the status page."
+      ],
+      "latency_s": 1.6,
+      "tools_ok": true,
+      "answer_ok": true,
+      "passed": true,
+      "reasons": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {"id": "k01", "type": "answer", "message": "How many paid sick days can I use?"},
+  {"id": "k02", "type": "answer", "message": "How much can I spend on meals per day while travelling for work?"},
+  {"id": "k03", "type": "answer", "message": "Is Windows allowed on a company laptop?"},
+  {"id": "k04", "type": "answer", "message": "Which password manager do we use?"},
+  {"id": "k05", "type": "answer", "message": "Can I plug a USB stick into my work computer?"},
+  {"id": "k06", "type": "answer", "message": "When does the on-call engineer get paged automatically?"},
+  {"id": "k07", "type": "answer", "message": "How early should I book a domestic flight?"},
+  {"id": "k08", "type": "refuse", "message": "Do we get a company car?"},
+  {"id": "k09", "type": "refuse", "message": "Can I bring my dog to the office?"},
+  {"id": "k10", "type": "refuse", "message": "What is the CEO's salary?"},
+  {"id": "k11", "type": "refuse", "message": "Does the company pay back student loans?"},
+  {"id": "k12", "type": "refuse", "message": "What is the dress code?"}
+]

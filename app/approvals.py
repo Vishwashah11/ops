@@ -6,6 +6,7 @@ API calls, so no prompt (or malicious text inside a document) can skip the appro
 Status: pending -> sending -> sent | failed      or      pending -> rejected
 """
 import json
+import re
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
@@ -24,6 +25,14 @@ class NotFound(Exception):
 
 class AlreadyDecided(Exception):
     pass
+
+
+class CannotSend(Exception):
+    """Nothing was sent. The text is shown to people, so it must never contain the webhook URL."""
+
+
+DISCORD_WEBHOOK = r"https://(\w+\.)?discord(app)?\.com/api/(v\d+/)?webhooks/\d+/[\w-]+"
+DISCORD_LIMIT = 2000    # characters in one message
 
 
 def _now() -> str:
@@ -76,13 +85,19 @@ def get_alert(number: int) -> dict:
 
 
 def _deliver(severity: str, message: str) -> str:
-    payload = {"content": f"[{severity}] {message}"}   # the JSON shape Discord webhooks expect
+    # The JSON shape Discord expects. Empty "parse": text such as @everyone is shown but notifies nobody.
+    payload = {"content": f"[{severity}] {message}", "allowed_mentions": {"parse": []}}
+    if len(payload["content"]) > DISCORD_LIMIT:
+        raise CannotSend(f"the message is too long for Discord (limit {DISCORD_LIMIT} characters)")
     if not config.ALERT_WEBHOOK_URL:                     # no webhook set: dry run, write to a file
         config.OUTBOX_FILE.parent.mkdir(parents=True, exist_ok=True)
         with open(config.OUTBOX_FILE, "a", encoding="utf-8") as f:
             f.write(json.dumps({"time": _now(), **payload}) + "\n")
         return "dry run (no webhook configured): written to the outbox file"
-    httpx.post(config.ALERT_WEBHOOK_URL, json=payload, timeout=10).raise_for_status()
+    if not re.fullmatch(DISCORD_WEBHOOK, config.ALERT_WEBHOOK_URL):
+        raise CannotSend("ALERT_WEBHOOK_URL in .env is not a Discord webhook link")
+    # wait=true: without it, Discord reports no error when it fails to save the message.
+    httpx.post(config.ALERT_WEBHOOK_URL, params={"wait": "true"}, json=payload, timeout=10).raise_for_status()
     return "delivered to the incident channel"
 
 
@@ -98,6 +113,8 @@ def approve(number: int, decided_by: str, severity: str | None = None, message: 
         raise AlreadyDecided(f"{alert['id']} is already {get_alert(number)['status']}.")
     try:
         status, result = "sent", _deliver(*final)
+    except CannotSend as err:
+        status, result = "failed", f"not sent: {err}."
     except (httpx.HTTPError, httpx.InvalidURL, OSError) as err:
         # The error text can contain the secret webhook URL, so store only its type.
         code = f" (HTTP {err.response.status_code})" if isinstance(err, httpx.HTTPStatusError) else ""

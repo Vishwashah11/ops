@@ -107,10 +107,11 @@ def posts(monkeypatch):
     """A configured webhook whose calls are recorded instead of going to the network."""
     calls = []
 
-    def fake_post(url, json, timeout):
+    def fake_post(url, params, json, timeout):
+        assert params == {"wait": "true"} and json["allowed_mentions"] == {"parse": []}
         calls.append(json["content"])
-        return httpx.Response(204, request=httpx.Request("POST", url))
-    monkeypatch.setattr(config, "ALERT_WEBHOOK_URL", "https://example.test/hook")
+        return httpx.Response(200, request=httpx.Request("POST", url))
+    monkeypatch.setattr(config, "ALERT_WEBHOOK_URL", "https://discord.com/api/webhooks/1/test")
     monkeypatch.setattr(approvals.httpx, "post", fake_post)
     return calls
 
@@ -158,13 +159,26 @@ def test_simultaneous_approvals_send_once(posts):
 
 
 def test_failed_delivery_is_reported_without_leaking_webhook(monkeypatch):
-    def broken(url, json, timeout):
+    def broken(url, params, json, timeout):
         return httpx.Response(500, request=httpx.Request("POST", url))
-    monkeypatch.setattr(config, "ALERT_WEBHOOK_URL", "https://example.test/secret-token")
+    monkeypatch.setattr(config, "ALERT_WEBHOOK_URL", "https://discord.com/api/webhooks/1/secret-token")
     monkeypatch.setattr(approvals.httpx, "post", broken)
     draft()
     alert = approvals.approve(1, "Asha")
     assert alert["status"] == "failed" and "500" in alert["result"] and "secret-token" not in alert["result"]
+
+
+@pytest.mark.parametrize("url, message, expected", [
+    ("https://discord.gg/secret-invite", "Down", "not a Discord webhook link"),
+    ("https://discord.com.evil.test/api/webhooks/1/secret", "Down", "not a Discord webhook link"),
+    ("https://discord.com/api/webhooks/1/secret", "x" * 2000, "too long"),
+])
+def test_unsendable_alert_is_not_posted_and_says_why(posts, monkeypatch, url, message, expected):
+    monkeypatch.setattr(config, "ALERT_WEBHOOK_URL", url)
+    draft(message=message)
+    alert = approvals.approve(1, "Asha")
+    assert alert["status"] == "failed" and expected in alert["result"] and "secret" not in alert["result"]
+    assert posts == []
 
 
 def test_dry_run_writes_outbox_only_after_approval():
@@ -284,7 +298,7 @@ def client():
 def test_upload_read_and_delete_document(client):
     r = client.put("/documents/travel.md", content=b"# Travel\n\n## Hotels\nUp to INR 6,000 per night.")
     assert r.json() == {"name": "travel.md", "chunks": 1}
-    assert {"name": "travel.md", "uploaded": True} in client.get("/documents").json()
+    assert {"name": "travel.md", "uploaded": True, "url": None} in client.get("/documents").json()
     assert "6,000" in client.get("/documents/travel.md").json()["text"]
     assert client.delete("/documents/travel.md").status_code == 200
     assert tools.get_store()._collection.count() == 0          # its text is no longer searchable

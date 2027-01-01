@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northwind operations agent</title>
+<title>Operations agent</title>
 <link rel="icon" href="data:,">
 <style>
   :root {
@@ -69,7 +69,7 @@
 <body>
 <header>
   <h1>Ask the operations agent and watch it work</h1>
-  <p>One AI agent with four tools: search documents, create a ticket, check a ticket and draft an alert. It cites what it reads, and it can't send an alert until a person approves it. Northwind Logistics is a fictional company.</p>
+  <p>One AI agent with four tools: search documents, create a ticket, check a ticket and draft an alert. It cites what it reads, and it can't send an alert until a person approves it. <span id="notice"></span></p>
 </header>
 <main>
   <section class="desk" aria-label="Your request">
@@ -82,6 +82,7 @@
         <input type="file" id="file" accept=".md,.txt,.pdf" hidden>
       </div>
       <p class="quiet" id="docNote" role="status" style="margin-top:.5rem">Markdown, text or PDF, up to 5 MB. Its text is sent to the Gemini API.</p>
+      <p class="quiet" id="original" hidden style="margin-top:.5rem"></p>
       <details id="preview" hidden style="margin-top:.5rem"><summary>Read the document</summary><pre id="docText"></pre></details>
     </div>
     <form id="ask">
@@ -103,7 +104,7 @@
 </main>
 <section class="proof" aria-labelledby="proofTitle">
   <h2 id="proofTitle">How well it works</h2>
-  <p>Each version of the agent answered the same 20 test requests. A test passes only if the agent used the right tools and gave the right answer. These are small, made-up tests, so read them as a check for mistakes, not a guarantee.</p>
+  <p>Each version of the agent answered the same test requests. A test passes only if the agent used the right tools and gave the right answer. These are small tests, so read them as a check for mistakes, not a guarantee.</p>
   <div class="scroll" id="runs"></div>
   <details><summary>See every test in the latest version</summary><div class="scroll" id="cases" style="margin-top:.75rem"></div></details>
 </section>
@@ -132,10 +133,16 @@ async function loadDocuments(selected = "") {
   $("doc").value = selected;
   await showDocument();
 }
+const pageUrl = name => documents.find(d => d.name === name)?.url;
+const pageLink = (url, text) => /^https:\/\/([\w-]+\.)?(gitlab|github)\.com\//.test(url)
+  ? el("a", { href: url, textContent: text, target: "_blank", rel: "noopener noreferrer" }) : text;
 async function showDocument() {
   const name = $("doc").value;
   $("preview").hidden = !name;
   $("remove").hidden = !documents.some(d => d.name === name && d.uploaded);
+  const url = pageUrl(name);
+  $("original").hidden = !url;
+  $("original").replaceChildren(...(url ? [pageLink(url, "Open the original page")] : []));
   if (name) $("docText").textContent = (await api("/documents/" + encodeURIComponent(name))).text;
 }
 function note(text, bad) { $("docNote").textContent = text; $("docNote").className = bad ? "error" : "quiet"; }
@@ -174,7 +181,8 @@ function showPassages(li, output) {
   if (output === "NO_RELEVANT_DOCUMENTS") { li.append(line("No passage was close enough to the question, so the agent has nothing to quote.")); return; }
   for (const part of output.split(/\n\n(?=\[\d+\] \(source: )/)) {
     const m = part.match(/^\[\d+\] \(source: (.*); distance ([\d.]+)\)\n([\s\S]*)$/);
-    li.append(m ? el("div", { className: "passage" }, line(`${m[1]} (distance ${m[2]}, lower is closer)`, "quiet"), m[3].split("\n").slice(1).join("\n"))
+    li.append(m ? el("div", { className: "passage" }, line(`${m[1]} (distance ${m[2]}, lower is closer)`, "quiet"),
+          pageUrl(m[1].split(" > ")[0]) ? el("p", {}, pageLink(pageUrl(m[1].split(" > ")[0]), "Open the original page")) : null, m[3].split("\n").slice(1).join("\n"))
                 : el("div", { className: "passage", textContent: part }));
   }
 }
@@ -187,7 +195,7 @@ function approvalBox(alert) {
     box.append(line(text), "");
     return box;
   }
-  const severity = el("select", {}, ...["SEV-1", "SEV-2", "SEV-3"].map(s => el("option", { textContent: s })));
+  const severity = el("select", {}, ...company.severities.map(s => el("option", { textContent: s })));
   severity.value = alert.final_severity || alert.severity;
   const message = el("textarea", { value: alert.final_message || alert.message, maxLength: 1500 });
   const who = el("input", { type: "text", maxLength: 100, autocomplete: "name" });
@@ -232,7 +240,12 @@ async function showEvent(event, stops) {
     else if (event.name === "send_alert" && id) {
       li.classList.add("held");
       li.append(approvalBox((await api("/alerts")).find(x => x.id === id)));
-    } else li.append(line(event.output));
+    } else {
+      const [text, url] = event.output.split(" Link: ");
+      if (event.output.startsWith("PROBLEM")) { li.classList.add("bad"); li.querySelector("h3").textContent = "Could not confirm the ticket"; }
+      li.append(line(text));
+      if (url) li.append(el("p", {}, pageLink(url, "Open the ticket in GitHub")));
+    }
   } else if (event.type === "answer") {
     stop("Answered", "end", boldText(event.answer));
     $("status").textContent = `Finished in ${event.latency_s} seconds.`;
@@ -265,32 +278,39 @@ $("ask").onsubmit = async e => {
   } catch (err) { await showEvent({ type: "error", message: `The page lost contact with the agent: ${err.message}` }, {}); }
   $("send").disabled = false;
 };
-const EXAMPLES = ["How many leave days can I carry over, and when do they expire?", "Does the company pay for gym memberships?",
-  "My laptop screen is cracked. Please raise a ticket for it.", "Payments are failing for many customers on the booking site. Alert the team."];
-$("examples").append(...EXAMPLES.map(t => el("button", { type: "button", textContent: t,
-  onclick: () => { $("doc").value = ""; showDocument(); $("message").value = t; $("send").focus(); } })));
+let company = { severities: [], examples: [] };
+async function loadCompany() {
+  company = await api("/company");
+  document.title = `${company.name} operations agent`;
+  $("notice").textContent = `${company.notice} Tickets are saved in ${company.tickets === "GitHub" ? "GitHub" : "a local database"}.`;
+  $("examples").append(...company.examples.map(t => el("button", { type: "button", textContent: t,
+    onclick: () => { $("doc").value = ""; showDocument(); $("message").value = t; $("send").focus(); } })));
+}
 
 // ---------- alerts left over from earlier, and results ----------
 async function loadWaiting() {
   const open = (await api("/alerts")).filter(a => ["pending", "failed"].includes(a.status));
   if (open.length) $("waiting").replaceChildren(el("h3", { textContent: "Still waiting from earlier", style: "margin-top:2rem" }), ...open.map(approvalBox));
 }
-const RUN_NAMES = { baseline: "One-sentence instructions", after_fix: "Strict rules added", fix2: "Search cut-off adjusted", approval: "Human approval added" };
+const RUN_NAMES = { baseline: "One-sentence instructions", after_fix: "Strict rules added", fix2: "Search cut-off adjusted", approval: "Human approval added", first_run: "First test on the handbook", honest_failures: "Reports failed actions honestly" };
 const table = (heads, rows) => el("table", {}, el("thead", {}, el("tr", {}, ...heads.map(h => el("th", { scope: "col", textContent: h })))), el("tbody", {}, ...rows));
 async function loadResults() {
   const runs = await api("/evaluation");
-  const count = (cases, f) => `${cases.filter(f).length} of ${cases.length}`;
-  $("runs").replaceChildren(table(["Version", "Tests passed", "Right tools", "Refused when it should"], runs.map(r => el("tr", {},
-    el("td", { textContent: RUN_NAMES[r.label] || r.label }), el("td", { className: "num", textContent: count(r.cases, c => c.passed) }),
+  const count = (cases, f) => {     // a request that never got a reply is not a wrong answer
+    const answered = cases.filter(c => !c.no_answer), lost = cases.length - answered.length;
+    return `${answered.filter(f).length} of ${answered.length}${lost ? ` (${lost} not answered)` : ""}`;
+  };
+  $("runs").replaceChildren(table(["Version", "Model", "Tests passed", "Right tools", "Refused when it should"], runs.map(r => el("tr", {},
+    el("td", { textContent: RUN_NAMES[r.label] || (r.label.startsWith("model_") ? "Model comparison" : r.label) }), el("td", { textContent: r.model }), el("td", { className: "num", textContent: count(r.cases, c => c.passed) }),
     el("td", { className: "num", textContent: count(r.cases, c => c.tools_ok) }),
     el("td", { className: "num", textContent: count(r.cases.filter(c => c.type === "refuse"), c => c.answer_ok) })))));
-  const last = runs.at(-1);
+  const last = runs.filter(r => !r.label.startsWith("model_")).at(-1);   // answers from the main run, not the comparison
   if (last) $("cases").replaceChildren(table(["Request", "Agent's answer", "Result"], last.cases.map(c => el("tr", {},
     el("td", { textContent: c.message }), el("td", { textContent: c.answer }),
     el("td", {}, el("span", { className: c.passed ? "pass" : "fail", textContent: c.passed ? "Pass" : "Fail" }), c.passed ? "" : line(c.reasons.join("; "), "quiet"))))));
 }
 loadDocuments().catch(e => note(e.message, true));
-loadWaiting().catch(() => {});
+loadCompany().then(loadWaiting).catch(e => note(e.message, true));   // the approval box needs the severity names
 loadResults().catch(e => $("runs").replaceChildren(line(e.message, "error")));
 </script>
 </body>

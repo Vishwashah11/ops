@@ -1,0 +1,19 @@
+{
+  "commit": "86d9628c1b14347557e158142e72af01fd867a76",
+  "pages": {
+    "time_off.md": "people-group/time-off-and-absence/time-off-types.md",
+    "leave_types.md": "people-group/time-off-and-absence/leave-types.md",
+    "expenses.md": "finance/expenses.md",
+    "spending_company_money.md": "finance/spending-company-money.md",
+    "travel.md": "finance/travel/_index.md",
+    "acceptable_use.md": "people-group/acceptable-use-policy.md",
+    "passwords.md": "security/password-guidelines.md",
+    "laptop_management.md": "eta/corporate-it/end-user-services/laptop-management/_index.md",
+    "laptop_repairs.md": "eta/corporate-it/end-user-services/laptop-management/laptop-repairs/_index.md",
+    "laptop_ordering.md": "eta/corporate-it/end-user-services/laptop-management/laptop-ordering/_index.md",
+    "access_requests.md": "eta/corporate-it/end-user-services/access-requests/access-requests/_index.md",
+    "security_on_call.md": "security/security-operations/sirt/engaging-security-on-call.md",
+    "incident_management.md": "engineering/infrastructure-platforms/incident-management/_index.md",
+    "incident_on_call.md": "engineering/infrastructure-platforms/incident-management/on-call/_index.md"
+  }
+}

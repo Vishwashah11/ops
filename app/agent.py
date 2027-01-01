@@ -15,8 +15,8 @@ from app.tools import ALL_TOOLS
 
 # Versions of the instructions, so the evaluation can measure what each change does.
 PROMPTS = {
-    "v1": "You are a helpful operations assistant for Northwind Logistics. Use the tools when useful.",
-    "v2": """You are the operations assistant for Northwind Logistics employees.
+    "v1": f"You are a helpful operations assistant for {config.COMPANY['name']}. Use the tools when useful.",
+    "v2": f"""You are the operations assistant for {config.COMPANY['name']} employees.
 
 Rules:
 1. For any question about company policy or procedure, call search_docs first and answer ONLY from
@@ -34,6 +34,11 @@ Rules:
 PROMPTS["v3"] = PROMPTS["v2"] + """
 6. send_alert only drafts an alert. Never say an alert was sent. Say it is waiting for approval and
    give its id."""
+# v4 = v3 + honest failures, needed once tickets go to a real service that can be down.
+PROMPTS["v4"] = PROMPTS["v3"] + """
+7. If a tool reports a problem, say so plainly and never claim the action worked. If a ticket result
+   contains a link, include the link.""" + config.COMPANY["prompt_note"]
+DEFAULT_PROMPT = "v4"
 
 
 def get_model():
@@ -43,7 +48,7 @@ def get_model():
                                   temperature=0)
 
 
-def build_agent(prompt_version: str = "v3", model=None):
+def build_agent(prompt_version: str = DEFAULT_PROMPT, model=None):
     return create_agent(model=model or get_model(), tools=ALL_TOOLS,
                         system_prompt=PROMPTS[prompt_version])
 
@@ -75,7 +80,7 @@ def stream_agent(message: str, agent, source: str | None = None) -> Iterator[dic
                            "latency_s": round(time.perf_counter() - start, 2)}
 
 
-def run_agent(message: str, prompt_version: str = "v3", agent=None) -> dict:
+def run_agent(message: str, prompt_version: str = DEFAULT_PROMPT, agent=None) -> dict:
     """Run one request through the agent. Returns the answer plus a trace of every tool call,
     which is what the API logs and what the evaluation scores."""
     agent = agent or build_agent(prompt_version)

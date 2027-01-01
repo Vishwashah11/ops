@@ -4,6 +4,7 @@ Run it with:  python -m app.ingest
 """
 import hashlib
 import re
+import time
 from pathlib import Path
 
 from langchain_chroma import Chroma
@@ -24,13 +25,19 @@ def load_text(path: Path) -> str:
 
 # ---------- 2. Chunk ----------
 def split_sections(text: str) -> list[tuple[str, str]]:
-    """Split a markdown document at its headings. Returns (heading, body) pairs."""
-    sections, heading, lines = [], "", []
+    """Split a markdown document at its headings. Returns (heading, body) pairs.
+    A heading includes the headings above it ("Sick Time > Overview"), because long documents repeat
+    names like "Overview". The document title (a single #) is left out: chunk_document adds it."""
+    sections, heading, lines, parents, in_code = [], "", [], {}, False
     for line in text.splitlines():
-        if re.match(r"^#{1,6} ", line):            # a heading line starts a new section
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+        if not in_code and re.match(r"^#{1,6} ", line):     # a heading line starts a new section
             if "".join(lines).strip():
                 sections.append((heading, "\n".join(lines).strip()))
-            heading, lines = line.lstrip("#").strip(), []
+            level, name = len(line) - len(line.lstrip("#")), line.lstrip("#").strip()
+            parents = {n: h for n, h in parents.items() if n < level} | {level: name}
+            heading, lines = " > ".join(h for n, h in parents.items() if n > 1 or n == level), []
         else:
             lines.append(line)
     if "".join(lines).strip():
@@ -52,7 +59,7 @@ def pack(lines: list[str], size: int, overlap: int) -> list[str]:
         for piece in pieces:
             if current and len("\n".join(current + [piece])) > size:
                 chunks.append("\n".join(current))
-                carry = current[-1] if len(current[-1]) <= overlap else ""
+                carry = current[-1] if len(current[-1]) <= min(overlap, size - len(piece) - 1) else ""
                 current = [carry] if carry else []
             current.append(piece)
     if current:
@@ -95,30 +102,55 @@ def chunk_id(source: str, index: int) -> str:
     return hashlib.sha256(source.encode()).hexdigest()[:12] + f"-{index}"
 
 
+BATCH = 40   # chunks embedded per request
+
+
+def _add_with_retry(store: Chroma, docs: list[Document], ids: list[str], waits=(20, 40, 60)) -> None:
+    """The free Gemini tier limits requests per minute, and a long document can reach that limit."""
+    for wait in (*waits, None):
+        try:
+            store.add_documents(docs, ids=ids)
+            return
+        except Exception as err:
+            if wait is None or not re.search(r"\b429\b|RESOURCE_EXHAUSTED", str(err)):
+                raise
+            print(f"Rate limit reached, waiting {wait} seconds", flush=True)
+            time.sleep(wait)
+
+
 def ingest_file(path: Path, store: Chroma) -> int:
-    """Ingest one file. Old chunks of the same file are deleted first, so a shorter new version
-    leaves no stale chunks behind. Returns the number of chunks stored."""
+    """Ingest one file and return its number of chunks. An unchanged file is skipped, which saves API
+    calls. Chunks left over from a longer old version are deleted."""
     text = load_text(path)
     title = text.splitlines()[0].lstrip("#").strip() if text.strip() else path.stem
     chunks = chunk_document(text, title)
-    store.delete(where={"source": path.name})        # remove the previous version of this file
-    if not chunks:
-        return 0
-    docs = [Document(page_content=c["text"], metadata={"source": path.name, "section": c["section"]})
-            for c in chunks]
-    store.add_documents(docs, ids=[chunk_id(path.name, i) for i in range(len(docs))])
+    docs = {chunk_id(path.name, i): Document(page_content=c["text"], metadata={
+                "source": path.name, "section": c["section"], "model": config.EMBED_MODEL})
+            for i, c in enumerate(chunks)}
+    old = store.get(where={"source": path.name})
+    before = {i: (text, meta.get("model")) for i, text, meta in zip(old["ids"], old["documents"], old["metadatas"])}
+    if before == {i: (d.page_content, d.metadata["model"]) for i, d in docs.items()}:
+        return len(docs)
+    ids = list(docs)
+    for start in range(0, len(ids), BATCH):
+        batch = ids[start:start + BATCH]
+        _add_with_retry(store, [docs[i] for i in batch], batch)
+    if stale := [i for i in before if i not in docs]:
+        store.delete(ids=stale)
     return len(docs)
 
 
 def ingest_folder(folder: Path = config.DOCS_DIR, store: Chroma | None = None) -> dict[str, int]:
     store = store or get_store()
+    if not folder.exists():
+        raise SystemExit(f"{folder} does not exist. For GitLab, run this first: python -m app.fetch_gitlab")
     counts = {}
     for path in sorted(folder.iterdir()):
         if path.suffix.lower() in {".md", ".txt", ".pdf"}:
             counts[path.name] = ingest_file(path, store)
+            print(f"{path.name}: {counts[path.name]} chunks", flush=True)
     return counts
 
 
 if __name__ == "__main__":
-    for name, n in ingest_folder().items():
-        print(f"{name}: {n} chunks")
+    ingest_folder()

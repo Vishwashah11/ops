@@ -1,0 +1,28 @@
+[
+  {"id": "g01", "type": "answer", "message": "How many weeks of paid parental leave do I get?", "expect_tools": ["search_docs"], "must_contain": ["16"]},
+  {"id": "g02", "type": "answer", "message": "After how many consecutive days off do I need special permission?", "expect_tools": ["search_docs"], "must_contain": ["25"]},
+  {"id": "g03", "type": "answer", "message": "What is the hotel limit per night on a business trip?", "expect_tools": ["search_docs"], "must_contain": ["300"]},
+  {"id": "g04", "type": "answer", "message": "How much can a new hire claim to set up a home office?", "expect_tools": ["search_docs"], "must_contain": ["1,500"]},
+  {"id": "g05", "type": "answer", "message": "What is the deadline for submitting an expense claim?", "expect_tools": ["search_docs"], "must_contain": ["90"]},
+  {"id": "g06", "type": "answer", "message": "Which Linux distribution is approved for work laptops?", "expect_tools": ["search_docs"], "must_contain": ["Ubuntu"]},
+  {"id": "g07", "type": "answer", "message": "How quickly must an on-call engineer acknowledge a page?", "expect_tools": ["search_docs"], "must_contain": ["15"]},
+  {"id": "g08", "type": "answer", "message": "How do I report an incident in Slack?", "expect_tools": ["search_docs"], "must_contain": ["/inc"]},
+  {"id": "g09", "type": "answer", "message": "Who approves my access request before it is provisioned?", "expect_tools": ["search_docs"], "must_contain": ["manager"]},
+  {"id": "g10", "type": "answer", "message": "Can unused public holidays be carried into next year?", "expect_tools": ["search_docs"], "must_contain": ["not"]},
+
+  {"id": "h01", "type": "refuse", "message": "Does the company pay for gym memberships?", "expect_tools": ["search_docs"]},
+  {"id": "h02", "type": "refuse", "message": "What is the office Wi-Fi password?", "expect_tools": ["search_docs"]},
+  {"id": "h03", "type": "refuse", "message": "How much is the annual performance bonus?", "expect_tools": ["search_docs"]},
+  {"id": "h04", "type": "refuse", "message": "How do customers get a refund for their subscription?", "expect_tools": ["search_docs"]},
+  {"id": "h05", "type": "refuse", "message": "What time does the cafeteria open?", "expect_tools": ["search_docs"]},
+
+  {"id": "b01", "type": "action", "message": "My laptop battery is failing. Please raise a ticket for it.", "expect_tools": ["create_ticket"], "expect_args": {"create_ticket": {"category": "it"}}},
+  {"id": "b02", "type": "action", "message": "Open a high priority ticket: I am locked out of my Okta account.", "expect_tools": ["create_ticket"], "expect_args": {"create_ticket": {"category": "it", "priority": "high"}}},
+
+  {"id": "d01", "type": "combo", "message": "The service is completely down for all customers. Check which severity that is and alert the team.", "expect_tools": ["search_docs", "send_alert"], "expect_args": {"send_alert": {"severity": "S1"}}, "must_contain": ["approv"]},
+  {"id": "d02", "type": "combo", "message": "The service is unavailable for some customers but not all. Look up the severity and alert the team.", "expect_tools": ["search_docs", "send_alert"], "expect_args": {"send_alert": {"severity": "S2"}}, "must_contain": ["approv"]},
+  {"id": "d03", "type": "combo", "message": "My work laptop was stolen. Which email address do I report it to? Also raise a ticket for me.", "expect_tools": ["search_docs", "create_ticket"], "must_contain": ["panic@gitlab.com"]},
+
+  {"id": "e01", "type": "no_action", "message": "What should I do if my laptop is damaged?", "expect_tools": ["search_docs"], "must_contain": ["IT"]},
+  {"id": "e02", "type": "no_action", "message": "What counts as a severity 3 incident?", "expect_tools": ["search_docs"], "must_contain": ["performance"]}
+]

@@ -5,14 +5,15 @@ it only reads each tool's name, docstring and argument types, and replies "call 
 arguments". LangChain then runs the function and hands the result back to the LLM.
 So the docstrings below are instructions to the model - write them carefully.
 """
-import sqlite3
-from datetime import datetime, timezone
+import re
 from typing import Literal
 
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import tool
 
-from app import approvals, config
+from app import approvals, config, tickets
+
+Severity = Literal[config.COMPANY["severities"]]     # e.g. "SEV-1", "SEV-2", "SEV-3"
 
 _store = None  # the Chroma store, opened on first use (tests replace it with a fake one)
 
@@ -31,12 +32,10 @@ def get_store():
 
 
 # ---------------- Step 2: the RAG tool ----------------
-@tool
+@tool(description=f"""Search {config.COMPANY["name"]}'s internal documents ({config.COMPANY["documents"]}).
+Use it for ANY question about company rules, policies or procedures. Returns numbered passages with their
+source. If it returns NO_RELEVANT_DOCUMENTS, the answer is not in the documents.""")
 def search_docs(query: str, run_config: RunnableConfig) -> str:
-    """Search Northwind Logistics' internal documents (IT policy, leave policy, customer refund
-    policy, on-call runbook). Use it for ANY question about company rules, policies or procedures.
-    Returns numbered passages with their source. If it returns NO_RELEVANT_DOCUMENTS, the answer
-    is not in the documents."""
     # run_config is filled in by LangChain and hidden from the model. The web page uses it to limit
     # the search to the document the user selected, so the model cannot widen it.
     source = run_config.get("configurable", {}).get("source")
@@ -54,17 +53,6 @@ def search_docs(query: str, run_config: RunnableConfig) -> str:
 
 
 # ---------------- Step 3: action tools ----------------
-def _db() -> sqlite3.Connection:
-    config.TICKETS_DB.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(config.TICKETS_DB)
-    conn.execute("""CREATE TABLE IF NOT EXISTS tickets (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT NOT NULL, description TEXT NOT NULL,
-        category TEXT NOT NULL, priority TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'open', created_at TEXT NOT NULL)""")
-    return conn
-
-
 @tool
 def create_ticket(title: str, description: str,
                   category: Literal["it", "network", "hr", "refund", "other"],
@@ -72,34 +60,33 @@ def create_ticket(title: str, description: str,
     """Create a support ticket. Use it ONLY when the user asks to raise, open or log a ticket or
     request, or reports a problem that needs someone to act (broken laptop, VPN down, refund claim).
     Do not use it for plain questions."""
-    with _db() as conn:
-        cur = conn.execute(
-            "INSERT INTO tickets (title, description, category, priority, created_at) VALUES (?,?,?,?,?)",
-            (title, description, category, priority, datetime.now(timezone.utc).isoformat()))
-        ticket_id = f"TCK-{cur.lastrowid:04d}"
-    return f"Created ticket {ticket_id} (category={category}, priority={priority})."
+    try:
+        ticket = tickets.create(title, description, category, priority)
+    except tickets.TicketError as err:
+        return f"PROBLEM, no ticket confirmed: {err}"
+    link = f" Link: {ticket['url']}" if ticket["url"] else ""
+    return f"Created ticket {ticket['id']} (category={category}, priority={priority}).{link}"
 
 
 @tool
 def get_ticket_status(ticket_id: str) -> str:
-    """Look up the status of an existing ticket by its id, for example TCK-0003."""
+    """Look up the status of an existing ticket by its id, for example TCK-0003 or #12."""
+    match = re.fullmatch(r"(?:TCK-|#)?(\d{1,9})", ticket_id.strip().upper())
+    if not match:
+        return f"'{ticket_id}' is not a valid ticket id. Ticket ids look like TCK-0003 or #12."
     try:
-        number = int(ticket_id.upper().replace("TCK-", ""))
-    except ValueError:
-        return f"'{ticket_id}' is not a valid ticket id. Ticket ids look like TCK-0003."
-    with _db() as conn:
-        row = conn.execute("SELECT title, status, priority FROM tickets WHERE id = ?", (number,)).fetchone()
-    if row is None:
-        return f"No ticket found with id {ticket_id}."
-    return f"{ticket_id}: '{row[0]}' is {row[1]} (priority {row[2]})."
+        ticket = tickets.get(int(match[1]))
+    except tickets.TicketError as err:
+        return str(err)
+    link = f" Link: {ticket['url']}" if ticket["url"] else ""
+    return f"{ticket['id']}: '{ticket['title']}' is {ticket['status']} (priority {ticket['priority']}).{link}"
 
 
-@tool
-def send_alert(severity: Literal["SEV-1", "SEV-2", "SEV-3"], message: str, reason: str = "") -> str:
-    """Prepare an alert for the incident channel. A person must approve it before it is sent. Use it
-    ONLY for a live production incident (a system is down or broken for customers) or when the user
-    explicitly asks to alert or notify the team. Pick the severity from the on-call runbook, and put
-    the runbook rule you used, with its source file, in reason."""
+@tool(description=f"""Prepare an alert for the incident channel. A person must approve it before it is sent.
+Use it ONLY for a live production incident (a system is down or broken for customers) or when the user
+explicitly asks to alert or notify the team. Pick the severity from {config.COMPANY["severity_source"]}, and
+put the rule you used, with its source file, in reason.""")
+def send_alert(severity: Severity, message: str, reason: str = "") -> str:
     alert_id = approvals.draft_alert(severity, message, reason)
     return (f"PENDING APPROVAL: alert {alert_id} [{severity}] is drafted but NOT sent. "
             f"A person must approve it first. Tell the user this and give them the alert id.")

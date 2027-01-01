@@ -13,8 +13,9 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from app import approvals, config, tools
+from app import approvals, config, tickets, tools
 from app.agent import build_agent, run_agent, stream_agent
+from app.fetch_gitlab import page_urls
 from app.ingest import ingest_file, ingest_folder, load_text
 
 log = logging.getLogger("ops_agent")
@@ -27,7 +28,7 @@ async def lifespan(_app):
     global _agent
     try:
         tools.get_store()
-        _agent = _agent or build_agent("v3")
+        _agent = _agent or build_agent()
     except Exception:   # e.g. no API key yet: start anyway, requests will report the problem
         log.exception("warm-up failed")
     yield
@@ -53,7 +54,7 @@ class ChatResponse(BaseModel):
 
 class Approval(BaseModel):
     decided_by: str = Field(..., min_length=1, max_length=100)
-    severity: Literal["SEV-1", "SEV-2", "SEV-3"] | None = None         # optional edits
+    severity: tools.Severity | None = None         # optional edits
     message: str | None = Field(None, min_length=1, max_length=1500)
 
 
@@ -66,6 +67,13 @@ def _write_run_log(record: dict) -> None:
     config.RUN_LOG.parent.mkdir(parents=True, exist_ok=True)
     with open(config.RUN_LOG, "a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+@app.get("/company")
+def company():
+    """What the web page needs to know about the company in use."""
+    return {key: config.COMPANY[key] for key in ("name", "notice", "severities", "examples")} | {
+        "tickets": "GitHub" if tickets.uses_github() else "local database"}
 
 
 @app.get("/health")
@@ -82,7 +90,7 @@ def ingest():
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest):
     global _agent
-    _agent = _agent or build_agent("v3")
+    _agent = _agent or build_agent()
     run_id = uuid.uuid4().hex[:8]
     try:
         result = run_agent(req.message, agent=_agent)
@@ -103,7 +111,7 @@ def chat_stream(req: StreamRequest):
     global _agent
     if req.source:
         _find_document(req.source)      # 404 before the stream starts
-    _agent = _agent or build_agent("v3")
+    _agent = _agent or build_agent()
     run_id = uuid.uuid4().hex[:8]
 
     def steps():
@@ -139,7 +147,9 @@ def _find_document(name: str):
 
 @app.get("/documents")
 def list_documents():
-    return [{"name": p.name, "uploaded": folder == config.UPLOADS_DIR}
+    urls = page_urls() if config.IS_GITLAB else {}
+    return [{"name": p.name, "uploaded": folder == config.UPLOADS_DIR,
+             "url": urls.get(p.name) if folder == config.DOCS_DIR else None}
             for folder in (config.DOCS_DIR, config.UPLOADS_DIR) if folder.exists()
             for p in sorted(folder.iterdir()) if p.suffix.lower() in {".md", ".txt", ".pdf"}]
 
@@ -199,15 +209,15 @@ def web_page():
 @app.get("/evaluation")
 def evaluation():
     """The saved evaluation runs, scored with the current scorer."""
-    from eval.run_eval import score_case
+    from eval.run_eval import got_no_answer, score_case
     runs = []
-    order = ["baseline", "after_fix", "fix2", "approval"]     # oldest first; other labels go last
-    paths = {p.stem.removeprefix("results_"): p for p in (config.ROOT / "eval").glob("results_*.json")}
+    order = ["baseline", "after_fix", "fix2", "approval", "honest_failures"]     # oldest first; other labels go last
+    paths = {p.stem: p for p in config.RESULTS_DIR.glob("*.json")}
     for label in sorted(paths, key=lambda x: (order.index(x) if x in order else len(order), x)):
         path = paths[label]
         data = json.loads(path.read_text(encoding="utf-8"))
         cases = [{"id": c["id"], "type": c["type"], "message": c["message"], "answer": c["answer"],
-                  **score_case(c, c)} for c in data["cases"]]
+                  **score_case(c, c), "no_answer": got_no_answer(c)} for c in data["cases"]]
         runs.append({"label": label, "prompt": data["prompt"],
                      "model": data["model"], "cases": cases})
     return runs
@@ -215,11 +225,10 @@ def evaluation():
 
 @app.get("/tickets")
 def list_tickets():
-    with tools._db() as conn:
-        rows = conn.execute("SELECT id, title, category, priority, status, created_at FROM tickets "
-                            "ORDER BY id DESC").fetchall()
-    return [{"id": f"TCK-{r[0]:04d}", "title": r[1], "category": r[2], "priority": r[3],
-             "status": r[4], "created_at": r[5]} for r in rows]
+    try:
+        return tickets.list_all()
+    except tickets.TicketError as err:
+        raise HTTPException(status_code=502, detail=str(err)) from err
 
 
 # ---------- alerts waiting for a person ----------
